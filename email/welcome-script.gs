@@ -31,7 +31,7 @@ function doGet(e) {
 
 // Adds the row, then sends the welcome email only if this address wasn't already on the list.
 function saveSignup_(email, source) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   const clean = String(email || '').trim();
   const isNew = clean && !alreadyOnList_(sheet, clean);
   sheet.appendRow([new Date(), clean, source]);
@@ -99,4 +99,101 @@ function sendWelcome_(email) {
 // Run this from the editor to send yourself a test copy.
 function testWelcomeEmail() {
   sendWelcome_('emberleafgames@gmail.com');
+}
+
+// ---------- Unsubscribe handling (added 2026-12-13) ----------
+// Runs every Sunday around 8 PM Eastern. Finds replies that say "unsubscribe",
+// writes the date into column D ("Unsubscribed") for that address, and labels the
+// Gmail thread "CC Unsubscribed" so it isn't handled twice.
+// Only the reply's own text is checked, not the quoted welcome email underneath
+// (which itself contains the word "unsubscribe").
+
+const UNSUB_LABEL = 'CC Unsubscribed';
+const UNSUB_COL = 4; // column D
+
+function processUnsubscribes() {
+  const label = GmailApp.getUserLabelByName(UNSUB_LABEL) || GmailApp.createLabel(UNSUB_LABEL);
+  const me = Session.getEffectiveUser().getEmail().toLowerCase();
+  const threads = GmailApp.search('unsubscribe -label:"' + UNSUB_LABEL + '" newer_than:60d', 0, 200);
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const done = [];
+  threads.forEach(t => {
+    let hit = false;
+    t.getMessages().forEach(m => {
+      const from = fromAddress_(m.getFrom());
+      if (!from || from === me) return;
+      const own = ownText_(m.getPlainBody());
+      if (/\bunsubscribe\b/i.test(own) || /\bunsubscribe\b/i.test(m.getSubject().replace(/welcome to the gang/i, ''))) {
+        markUnsubscribed_(sheet, from);
+        done.push(from);
+        hit = true;
+      }
+    });
+    if (hit) t.addLabel(label);
+  });
+  console.log('Unsubscribed this run: ' + (done.length ? done.join(', ') : 'none'));
+  return done;
+}
+
+// The part of a reply the person actually typed: stops at the quoted original.
+function ownText_(body) {
+  const lines = String(body || '').split(/\r?\n/);
+  const out = [];
+  for (const line of lines) {
+    if (/^\s*>/.test(line)) break;
+    if (/^\s*On .+wrote:\s*$/i.test(line)) break;
+    if (/^\s*-{2,}\s*Original Message/i.test(line)) break;
+    if (/^\s*From:\s/i.test(line) && out.length) break;
+    if (/Welcome to the Syndicate, pal/i.test(line)) break;
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
+function fromAddress_(from) {
+  const m = String(from || '').match(/<([^>]+)>/);
+  return (m ? m[1] : String(from || '')).trim().toLowerCase();
+}
+
+function markUnsubscribed_(sheet, email) {
+  const last = sheet.getLastRow();
+  if (last < 1) return;
+  const first = String(sheet.getRange(1, 2).getValue());
+  if (!/@/.test(first) && !sheet.getRange(1, UNSUB_COL).getValue()) sheet.getRange(1, UNSUB_COL).setValue('Unsubscribed');
+  const vals = sheet.getRange(1, 2, last, 1).getValues();
+  let found = false;
+  vals.forEach((r, i) => {
+    if (String(r[0]).trim().toLowerCase() === email) {
+      const cell = sheet.getRange(i + 1, UNSUB_COL);
+      if (!cell.getValue()) cell.setValue(new Date());
+      found = true;
+    }
+  });
+  if (!found) sheet.appendRow(['', email, 'unsubscribe reply (not on list)', new Date()]);
+}
+
+// Use this when sending to the list later: everyone signed up, minus unsubscribes and duplicates.
+function activeSubscribers() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const last = sheet.getLastRow();
+  if (last < 1) return [];
+  const rows = sheet.getRange(1, 2, last, UNSUB_COL - 1).getValues();
+  const out = new Set(), gone = new Set();
+  rows.forEach(r => {
+    const e = String(r[0]).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return;
+    if (r[UNSUB_COL - 2]) gone.add(e); else out.add(e);
+  });
+  return [...out].filter(e => !gone.has(e));
+}
+
+// Run once from the editor: sets the Sunday 8 PM Eastern check (replaces any older one).
+function installUnsubscribeTrigger() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'processUnsubscribes')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('processUnsubscribes')
+    .timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(20).nearMinute(0)
+    .inTimezone('America/New_York').create();
+  console.log('Weekly unsubscribe check set: Sundays ~8 PM Eastern');
 }
