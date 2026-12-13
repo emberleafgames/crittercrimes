@@ -5,6 +5,7 @@
 const WELCOME_SUBJECT = "Welcome to the Gang!";
 const LOGO_URL = 'https://images.squarespace-cdn.com/content/65ca8727aa2feb651dfe2779/52a49494-27fe-4a71-a91f-a1727375e736/cc-logo-gold.png';
 const IMG = 'https://cdn.jsdelivr.net/gh/emberleafgames/crittercrimes@7f6748b50c3a6fe05b8dcfa140124b2c97df655d/email/';
+const IMG2 = 'https://cdn.jsdelivr.net/gh/emberleafgames/crittercrimes@COMMIT/email/';
 const KICKSTARTER_URL = 'https://www.kickstarter.com/projects/emberleafgames/critter-crimes-a-central-park-syndicate?ref=dbgrdh';
 const PORTAL_URL = 'https://www.emberleafgames.com/explore-the-table';
 const INSTAGRAM_URL = 'https://www.instagram.com/emberleafgames/';
@@ -66,6 +67,7 @@ function sendWelcome_(email) {
       </p>
       <p><b>What happens next?</b> We'll email you when the Kickstarter is about to launch, so you can grab the early-bird pledge before it's gone. No spam; just big news, sneak peeks and the occasional pun.</p>
       <p>Want to experience Critter Crimes even before you get your little mitts on it? Interact live with our new 3D game portal.</p>
+      <p style="margin:18px 0 6px"><a href="${PORTAL_URL}" style="text-decoration:none"><img src="${IMG2}explore.jpg" alt="Explore the Park: the Critter Crimes table in 3D" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:2px solid #ac7c2e;border-radius:8px"></a></p>
       <p style="text-align:center;margin:22px 0">
         <a href="${PORTAL_URL}" style="display:inline-block;background:#ac7c2e;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:6px;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;letter-spacing:.3px">Explore the Table in 3D</a>
       </p>
