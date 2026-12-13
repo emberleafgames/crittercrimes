@@ -48,18 +48,19 @@ function alreadyOnList_(sheet, email) {
 }
 
 function tile_(url, img, alt) {
-  return `<a href="${url}" style="display:inline-block;margin:0 5px;text-decoration:none"><img src="${IMG}${img}" alt="${alt}" width="44" height="44" style="display:block;border:0;width:44px;height:44px"></a>`;
+  const base = img === 'ig_app.png' ? IMG2 : IMG;
+  return `<a href="${url}" style="display:inline-block;margin:0 5px;text-decoration:none"><img src="${base}${img}" alt="${alt}" width="44" height="44" style="display:block;border:0;width:44px;height:44px"></a>`;
 }
 
 function sendWelcome_(email) {
   const html = `
 <div style="background:#f5e5cc;padding:24px 0;font-family:Georgia,'Times New Roman',serif;color:#2b2118">
   <div style="max-width:560px;margin:0 auto;background:#fffaf0;border:2px solid #ac7c2e;border-radius:10px;overflow:hidden">
-    <div style="background:#1b1418;padding:22px;text-align:center">
-      <img src="${LOGO_URL}" alt="Critter Crimes: A Central Park Syndicate" style="max-width:320px;width:80%;height:auto">
+    <div style="background:#1b1418;padding:12px;text-align:center">
+      <img src="${LOGO_URL}" alt="Critter Crimes: A Central Park Syndicate" width="96" height="96" style="width:96px;height:96px;display:inline-block">
     </div>
-    <div style="padding:26px 28px 8px;font-size:16px;line-height:1.55">
-      <p style="font-size:20px;margin:0 0 14px"><b>Welcome to the Syndicate, pal.</b></p>
+    <div style="padding:18px 28px 8px;font-size:16px;line-height:1.55">
+      <p style="font-size:20px;margin:0 0 12px"><b>Welcome to the Syndicate, pal.</b></p>
       <p>Thanks for signing up! You're now on the inside track to steal your Early Bird copy of <b>Critter Crimes: A Central Park Syndicate</b>.</p>
       <p>You've evaded the Bark Ranger, spent a little time in the clink, and you're ready for the big score. Follow us on Kickstarter:</p>
       <p style="text-align:center;margin:22px 0">
@@ -75,7 +76,7 @@ function sendWelcome_(email) {
       <p style="margin-bottom:4px">Capisce?</p>
       <p style="margin-top:0">Brian Picarillo<br><span style="color:#7a5a34">Ember Leaf Games, Maine</span></p>
       <p style="text-align:center;margin:24px 0 18px">
-        ${tile_(KICKSTARTER_URL, 'ks.png', 'Kickstarter')}${tile_(INSTAGRAM_URL, 'ig.png', 'Instagram')}${tile_(DISCORD_URL, 'discord.png', 'Discord')}${tile_(FACEBOOK_URL, 'fb.png', 'Facebook')}${tile_(WEBSITE_URL, 'web.png', 'Ember Leaf Games website')}
+        ${tile_(KICKSTARTER_URL, 'ks.png', 'Kickstarter')}${tile_(INSTAGRAM_URL, 'ig_app.png', 'Instagram')}${tile_(DISCORD_URL, 'discord.png', 'Discord')}${tile_(FACEBOOK_URL, 'fb.png', 'Facebook')}${tile_(WEBSITE_URL, 'web.png', 'Ember Leaf Games website')}
       </p>
     </div>
     <div style="background:#2e2b5e;color:#e8dcc3;padding:12px 20px;font-family:Arial,sans-serif;font-size:12px;text-align:center">
