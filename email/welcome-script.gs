@@ -9,7 +9,7 @@ const KICKSTARTER_URL = 'https://www.kickstarter.com/projects/emberleafgames/cri
 const PORTAL_URL = 'https://www.emberleafgames.com/explore-the-table';
 const INSTAGRAM_URL = 'https://www.instagram.com/emberleafgames/';
 const DISCORD_URL = 'https://discord.gg/n6n8CWHQsZ';
-const FACEBOOK_URL = 'https://www.facebook.com/groups/fameandfortuneboardgame/';
+const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61558703586750';
 const WEBSITE_URL = 'https://www.emberleafgames.com';
 
 function doPost(e) {
