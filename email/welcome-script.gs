@@ -114,14 +114,17 @@ const UNSUB_COL = 4; // column D
 function processUnsubscribes() {
   const label = GmailApp.getUserLabelByName(UNSUB_LABEL) || GmailApp.createLabel(UNSUB_LABEL);
   const me = Session.getEffectiveUser().getEmail().toLowerCase();
-  const threads = GmailApp.search('unsubscribe -label:"' + UNSUB_LABEL + '" newer_than:60d', 0, 200);
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  // Only replies to the welcome email, or emails whose subject says unsubscribe. Newsletters are ignored.
+  const query = 'unsubscribe -from:me -label:"' + UNSUB_LABEL + '" newer_than:60d (subject:"Welcome to the Gang" OR subject:unsubscribe)';
+  const threads = GmailApp.search(query, 0, 100);
+  const onList = listAddresses_(sheet);
   const done = [];
   threads.forEach(t => {
     let hit = false;
     t.getMessages().forEach(m => {
       const from = fromAddress_(m.getFrom());
-      if (!from || from === me) return;
+      if (!from || from === me || !onList.has(from)) return;
       const own = ownText_(m.getPlainBody());
       if (/\bunsubscribe\b/i.test(own) || /\bunsubscribe\b/i.test(m.getSubject().replace(/welcome to the gang/i, ''))) {
         markUnsubscribed_(sheet, from);
@@ -169,7 +172,32 @@ function markUnsubscribed_(sheet, email) {
       found = true;
     }
   });
-  if (!found) sheet.appendRow(['', email, 'unsubscribe reply (not on list)', new Date()]);
+}
+
+function listAddresses_(sheet) {
+  const last = sheet.getLastRow();
+  if (last < 1) return new Set();
+  return new Set(sheet.getRange(1, 2, last, 1).getValues().map(r => String(r[0]).trim().toLowerCase()).filter(e => e.includes('@')));
+}
+
+// One-time cleanup of the 2026-12-13 test run that scanned the whole inbox.
+function cleanupFirstUnsubscribeRun() {
+  const label = GmailApp.getUserLabelByName(UNSUB_LABEL);
+  let unlabeled = 0;
+  if (label) {
+    let threads;
+    while ((threads = label.getThreads(0, 100)).length) { label.removeFromThreads(threads); unlabeled += threads.length; }
+  }
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const last = sheet.getLastRow();
+  let removedRows = 0, cleared = 0;
+  for (let r = last; r >= 1; r--) {
+    const src = String(sheet.getRange(r, 3).getValue());
+    if (src === 'unsubscribe reply (not on list)') { sheet.deleteRow(r); removedRows++; continue; }
+    const d = sheet.getRange(r, UNSUB_COL).getValue();
+    if (d instanceof Date) { sheet.getRange(r, UNSUB_COL).clearContent(); cleared++; }
+  }
+  console.log('Unlabeled threads: ' + unlabeled + ', removed rows: ' + removedRows + ', cleared unsubscribe dates: ' + cleared);
 }
 
 // Use this when sending to the list later: everyone signed up, minus unsubscribes and duplicates.
