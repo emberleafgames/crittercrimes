@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Critter Crimes — A Central Park Syndicate · Ember Leaf Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Critter Crimes: A Central Park Syndicate. Cute critters hit hard times in this asymmetric dice and worker-placement board game for 1–5 players, set in a hand-illustrated 1930s Central Park." />
+<meta name="theme-color" content="#121a2f" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@500;600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+<style>
+  /* ==========================================================================
+     CRITTER CRIMES — "Gilded Park After Dark"
+     Watercolor washes from the box art's midnight sky, gold deco linework from
+     the box border and wordmark, Lucy's orange for warmth.
+     ========================================================================== */
+  :root {
+    --night: #121a2f;
+    --night-2: #0c1324;
+    --navy-card: rgba(12, 19, 36, 0.62);
+    --teal: #163944;
+    --sky: #dfe8ea;
+    --ink: #16213a;          /* text on light washes */
+    --ink-soft: #33405c;
+    --gold: #d6a868;         /* gold line + headings on dark */
+    --gold-hi: #f0d39c;
+    --gold-deep: #6f461b;    /* gold on light washes (AA on sky) */
+    --cream: #f4ead6;        /* body text on dark */
+    --cream-soft: #d9cdb6;
+    --lucy: #e58a3a;
+    --brick: #7a3424;
+
+    --f-display: "Poiret One", "Josefin Sans", sans-serif;
+    --f-label: "Josefin Sans", "Jost", sans-serif;
+    --f-body: "Jost", "Josefin Sans", system-ui, sans-serif;
+
+    --edge: 46px;            /* height of the watercolor bleed between sections */
+    --pad-y: clamp(72px, 9vw, 120px);
+    --pad-x: clamp(20px, 4vw, 40px);
+    --wrap: 1140px;
+
+    --frame-gold: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 fill=%22none%22 stroke=%22%23C8935A%22 stroke-width=%222%22%3E%3Cpath d=%22M3 32V13h10V3h19M64 3h19v10h10v19M3 64v19h10v10h19M64 93h19V83h10V64M32 3h32M32 93h32M3 32v32M93 32v32%22/%3E%3Cpath d=%22M7 7h12v12H7zM77 7h12v12H77zM7 77h12v12H7zM77 77h12v12H77z%22/%3E%3C/svg%3E");
+    --frame-deep: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 fill=%22none%22 stroke=%22%239A6A36%22 stroke-width=%222%22%3E%3Cpath d=%22M3 32V13h10V3h19M64 3h19v10h10v19M3 64v19h10v10h19M64 93h19V83h10V64M32 3h32M32 93h32M3 32v32M93 32v32%22/%3E%3Cpath d=%22M7 7h12v12H7zM77 7h12v12H77zM7 77h12v12H7zM77 77h12v12H77z%22/%3E%3C/svg%3E");
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--night-2); color: var(--cream);
+    font: 400 18px/1.6 var(--f-body);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3, p, ul { margin: 0; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  ::selection { background: var(--gold); color: var(--night); }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad-x); }
+
+  /* ---------- Watercolor sections ---------- */
+  .wc { position: relative; padding: var(--pad-y) 0; background-size: cover; background-position: center; }
+  .wc--night { background-color: var(--night); background-image: url(assets/wash-night.jpg); }
+  .wc--teal  { background-color: var(--teal);  background-image: url(assets/wash-teal.jpg); }
+  .wc--sky   { background-color: var(--sky);   background-image: url(assets/wash-sky.jpg); color: var(--ink); }
+  /* each section bleeds over the one above along a ragged paint edge */
+  .bleed {
+    margin-top: calc(var(--edge) * -1);
+    padding-top: calc(var(--pad-y) + var(--edge));
+    -webkit-mask: url(assets/edge-top.png) top / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% calc(100% - var(--edge) + 1px) no-repeat;
+            mask: url(assets/edge-top.png) top / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% calc(100% - var(--edge) + 1px) no-repeat;
+  }
+
+  /* ---------- Deco frame (corners traced from the box border) ---------- */
+  .frame {
+    position: relative; background-clip: padding-box;
+    border: 22px solid transparent;
+    border-image: var(--frame-gold) 32 / 22px stretch;
+  }
+  .wc--sky .frame { border-image-source: var(--frame-deep); }
+
+  /* ---------- Headings ---------- */
+  .fan { width: 80px; height: 40px; color: var(--gold); display: block; }
+  .wc--sky .fan { color: var(--gold-deep); }
+  .head { margin-bottom: clamp(36px, 5vw, 56px); max-width: 720px; }
+  .head--center { margin-left: auto; margin-right: auto; text-align: center; }
+  .head--center .fan { margin: 0 auto 14px; }
+  .head .fan { margin-bottom: 14px; }
+  h2 {
+    font: 400 clamp(36px, 5.2vw, 60px)/1.04 var(--f-display);
+    letter-spacing: 0.01em; color: var(--gold-hi);
+    -webkit-text-stroke: 0.6px currentColor; text-wrap: balance;
+  }
+  .wc--sky h2 { color: var(--ink); }
+  h2 em { font-style: normal; color: var(--gold); }
+  .wc--sky h2 em { color: var(--gold-deep); }
+  .lede { margin-top: 16px; font-size: 19px; color: var(--cream-soft); max-width: 56ch; text-wrap: pretty; }
+  .head--center .lede { margin-left: auto; margin-right: auto; }
+  .wc--sky .lede { color: var(--ink-soft); }
+  .label { font: 600 13px/1.3 var(--f-label); letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* rule with a diamond, from the wordmark's banner */
+  .rule { display: flex; align-items: center; gap: 12px; color: var(--gold); }
+  .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .7; }
+  .rule i { width: 8px; height: 8px; transform: rotate(45deg); border: 1.5px solid currentColor; }
+
+  /* ---------- Buttons + form ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font: 700 15px/1 var(--f-label); letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 17px 26px 15px; color: var(--night); background: var(--gold);
+    border: 0; text-decoration: none; cursor: pointer;
+    box-shadow: inset 0 0 0 1.5px var(--night), inset 0 0 0 3px var(--gold-hi);
+    transition: background-color .2s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .btn:hover { background: var(--gold-hi); }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled] { opacity: .6; cursor: default; }
+  .btn .arr { width: 18px; height: 10px; }
+
+  .signup { width: 100%; max-width: 520px; }
+  .signup__row { display: flex; border: 1.5px solid var(--gold); background: rgba(8, 13, 26, .55); }
+  .signup input {
+    flex: 1; min-width: 0; border: 0; background: transparent; color: var(--cream);
+    font: 400 17px/1.2 var(--f-body); padding: 16px 18px; caret-color: var(--gold-hi);
+  }
+  .signup input::placeholder { color: #a9a99f; }
+  .signup input:focus { outline: none; }
+  .signup__row:focus-within { box-shadow: 0 0 0 3px rgba(240, 211, 156, .35); }
+  .signup .btn { box-shadow: none; padding: 16px 22px 14px; white-space: nowrap; }
+  .signup__err { margin-top: 10px; font: 500 15px/1.4 var(--f-body); color: #ffd2b0; }
+  .signup__ok { border: 1.5px solid var(--gold); background: rgba(8, 13, 26, .55); padding: 18px 22px; }
+  .signup__ok strong { display: block; font: 400 26px/1.1 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .5px currentColor; margin-bottom: 6px; }
+  .signup__ok p { font-size: 16px; color: var(--cream-soft); }
+
+  /* ================================ HERO ================================ */
+  .hero { padding: clamp(40px, 6vw, 80px) 0 calc(var(--pad-y) + 10px); overflow: hidden; }
+  .hero__grid {
+    display: grid; gap: clamp(32px, 5vw, 72px); align-items: center;
+    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-areas: "brand box" "copy box";
+  }
+  .hero__brand { grid-area: brand; align-self: end; }
+  .hero__copy { grid-area: copy; align-self: start; }
+  .hero__boxwrap { grid-area: box; position: relative; }
+  .hero h1 img { width: 100%; max-width: 600px; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.45)); }
+  .hero__tag { font: 400 clamp(20px, 2vw, 24px)/1.45 var(--f-body); color: var(--cream); margin: 26px 0 28px; max-width: 30em; }
+  .hero__tag em { color: var(--gold-hi); }
+  .hero__more { display: inline-block; margin-top: 16px; font: 500 16px/1 var(--f-body); color: var(--gold-hi); text-underline-offset: 5px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 18px 40px; margin-top: 40px; padding-top: 26px; border-top: 1px solid rgba(214,168,104,.45); }
+  .stat { display: flex; align-items: center; gap: 14px; }
+  .stat__icon { width: 44px; height: 44px; background: var(--gold); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+  .stat b { display: block; font: 400 34px/1 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .6px currentColor; font-variant-numeric: lining-nums; }
+  .stat span { font: 600 13px/1.4 var(--f-label); letter-spacing: .14em; text-transform: uppercase; color: var(--cream-soft); }
+
+  /* gold fan of rays behind the box, like the fans on the wordmark */
+  .hero__rays {
+    position: absolute; left: 50%; top: 48%; width: 170%; aspect-ratio: 1; translate: -50% -50%;
+    background: repeating-conic-gradient(from 0deg, rgba(214,168,104,.24) 0deg 1.1deg, transparent 1.1deg 7.5deg);
+    -webkit-mask: radial-gradient(closest-side, #000 18%, transparent 72%);
+            mask: radial-gradient(closest-side, #000 18%, transparent 72%);
+    animation: cc-spin 140s linear infinite; pointer-events: none;
+  }
+  .hero__glow { position: absolute; inset: 6% 4%; background: radial-gradient(closest-side, rgba(229,138,58,.32), transparent 75%); filter: blur(8px); pointer-events: none; }
+  @keyframes cc-spin { to { rotate: 360deg; } }
+  .hero__box {
+    position: relative; margin: 0 auto; width: min(100%, 470px);
+    transform: perspective(1200px) rotateY(var(--ry, -9deg)) rotateX(var(--rx, 3deg));
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 26px 34px 60px rgba(0,0,0,.55), 6px 8px 16px rgba(0,0,0,.35);
+  }
+  .hero__box > img:first-child { width: 100%; height: auto; }
+  .hero__badge { position: absolute; height: auto; top: -6%; right: -10%; width: clamp(110px, 13vw, 158px); rotate: 9deg; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
+
+  /* entrance: one authored moment, content visible by default */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__brand, .hero__copy { animation: cc-rise .9s cubic-bezier(.16,1,.3,1) both; }
+    .hero__copy { animation-delay: .12s; }
+    .hero__boxwrap { animation: cc-box 1.2s cubic-bezier(.16,1,.3,1) .05s both; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero__rays { animation: none; } .hero__box { transition: none; } }
+  @keyframes cc-rise { from { opacity: 0; translate: 0 18px; } }
+  @keyframes cc-box { from { opacity: 0; translate: 0 30px; filter: blur(6px); } }
+
+  /* ============================ EXPLORE TILE ============================ */
+  .split { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .split--rev { grid-template-columns: .9fr 1.1fr; }
+  .explore { display: block; text-decoration: none; color: inherit; }
+  .explore .frame { background: rgba(255,255,255,.25); }
+  .explore__img { aspect-ratio: 4 / 3; overflow: hidden; }
+  .explore__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .4s ease; }
+  .explore:hover .explore__img img, .explore:focus-visible .explore__img img { transform: scale(1.035); filter: brightness(1.05) saturate(1.05); }
+  .explore__cap { position: absolute; left: 50%; bottom: -22px; translate: -50% 0; white-space: nowrap; }
+  .body p + p { margin-top: 16px; }
+  .body p { max-width: 58ch; }
+  .wc--sky .body p { color: var(--ink-soft); }
+  .body .btn { margin-top: 30px; }
+
+  /* ================================ VIDEO ================================ */
+  .video { aspect-ratio: 16 / 9; background: #000; }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .video-meta { margin-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 16px; color: var(--cream-soft); }
+  .video-meta a { color: var(--gold-hi); text-underline-offset: 5px; }
+
+  /* ================================= MAP ================================= */
+  .map-head { margin-bottom: 30px; }
+  .map-band { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 6px 0; position: relative; }
+  .map-band::before, .map-band::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--gold); opacity: .55; }
+  .map-band::before { top: 3px; } .map-band::after { bottom: 3px; }
+  .cc-map-window { height: clamp(280px, 38vw, 480px); overflow: hidden; position: relative; }
+  .cc-map-track { display: flex; height: 100%; width: max-content; animation: cc-map-scroll 90s linear infinite; will-change: transform; }
+  .cc-map-track img { height: 100%; width: auto; max-width: none; flex: 0 0 auto; user-select: none; }
+  .cc-map-window:hover .cc-map-track { animation-play-state: paused; }
+  @keyframes cc-map-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .cc-map-track { animation-duration: 240s; } }
+
+  /* ================================ PITCH ================================ */
+  .pitch { text-align: center; }
+  .pitch__quote { font: 400 clamp(32px, 4.4vw, 52px)/1.18 var(--f-display); color: var(--cream); -webkit-text-stroke: .6px currentColor; max-width: 20ch; margin: 0 auto; text-wrap: balance; }
+  .pitch__quote em { font-style: normal; color: var(--gold-hi); }
+  .pitch__body { margin: 30px auto 0; max-width: 58ch; color: var(--cream-soft); text-wrap: pretty; }
+  .pitch__sign { margin-top: 26px; font-style: italic; color: var(--gold); font-size: 17px; }
+  .pitch .rule { max-width: 320px; margin: 34px auto 0; }
+
+  /* =============================== SUSPECTS =============================== */
+  .suspects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; }
+  .suspect { grid-column: span 2; display: flex; flex-direction: column; background: rgba(14, 22, 42, .9); color: var(--cream); }
+  .suspect:nth-child(4) { grid-column: 2 / span 2; }
+  .suspect:nth-child(5) { grid-column: 4 / span 2; }
+  .suspect.frame { border-width: 18px; border-image-width: 18px; border-image-source: var(--frame-gold); }
+  .suspect__arch { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0 / 46% 46% 0 0; overflow: hidden; background: #fbf4e6; box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .suspect__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .suspect__no { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; background: var(--night); color: var(--gold-hi); border: 1px solid var(--gold); padding: 6px 12px 4px; white-space: nowrap; }
+  .suspect__body { padding: 20px 10px 8px; display: flex; flex-direction: column; flex: 1; }
+  .suspect h3 { font: 400 30px/1.05 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .5px currentColor; text-align: center; }
+  .suspect__sp { text-align: center; font-style: italic; color: var(--cream-soft); font-size: 16px; margin-top: 4px; }
+  .mo { margin: 18px 0 16px; padding: 14px 0; border-top: 1px solid rgba(214,168,104,.5); border-bottom: 1px solid rgba(214,168,104,.5); }
+  .mo .label { color: var(--gold); margin-bottom: 6px; }
+  .mo p { font-size: 16px; line-height: 1.55; }
+  .prefers { display: flex; align-items: center; gap: 12px; }
+  .prefers img { width: 56px; height: 56px; flex-shrink: 0; }
+  .prefers .label { color: var(--cream-soft); font-size: 12px; }
+  .prefers b { display: block; font: 600 18px/1.2 var(--f-body); color: var(--cream); }
+  .rap { margin-top: auto; padding-top: 14px; font-size: 15.5px; color: var(--cream-soft); line-height: 1.5; }
+  .rap b { color: var(--gold); font: 600 13px/1 var(--f-label); letter-spacing: .14em; text-transform: uppercase; margin-right: 6px; }
+
+  /* ================================ MEEPLES ================================ */
+  .tag-card { display: inline-block; margin-top: 26px; padding: 16px 20px; border: 1px solid var(--gold); background: rgba(8,13,26,.35); }
+  .tag-card b { display: block; font: 400 24px/1.15 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .4px currentColor; }
+  .tag-card span { font-size: 15px; color: var(--cream-soft); }
+  .photo.frame img { width: 100%; height: auto; }
+  .body strong { color: var(--gold-hi); font-weight: 600; }
+
+  /* ================================= CRIMES ================================= */
+  .crimes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .crime { background: var(--navy-card); display: flex; flex-direction: column; }
+  .crime.frame { border-width: 16px; border-image-width: 16px; }
+  .crime__top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 4px 4px 0; }
+  .crime__top img { width: 46px; height: 46px; flex-shrink: 0; }
+  .crime h3 { font: 400 30px/1 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .5px currentColor; }
+  .crime__skill { color: var(--cream-soft); margin-top: 4px; font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+  .crime__card { margin: 0 4px 16px; filter: drop-shadow(0 12px 18px rgba(0,0,0,.45)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .crime:hover .crime__card { transform: translateY(-6px) rotate(-1deg); }
+  .crime__name { font: 600 17px/1.2 var(--f-body); color: var(--gold-hi); padding: 0 4px; }
+  .crime__line { font-style: italic; color: var(--gold); font-size: 15px; margin: 4px 0 8px; padding: 0 4px; }
+  .crime p { font-size: 15.5px; line-height: 1.5; color: var(--cream-soft); padding: 0 4px 4px; }
+
+  /* ================================= FORAGE ================================= */
+  .forage { max-width: 860px; margin: 0 auto; display: grid; gap: 26px; }
+  .forage .frame { background: rgba(255,255,255,.38); padding: 10px 12px 14px; }
+  .forage__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 16px; }
+  .forage__head h3 { white-space: nowrap; }
+  .forage__head h3 { font: 400 28px/1 var(--f-display); color: var(--ink); -webkit-text-stroke: .5px currentColor; }
+  .forage__head .line { flex: 1; height: 1px; background: var(--gold-deep); opacity: .6; }
+  .forage__head .label { color: var(--gold-deep); }
+  .forage__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; text-align: center; }
+  .pair { display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 8px; }
+  .pair .die { width: 46px; filter: drop-shadow(1px 2px 2px rgba(22,33,58,.3)); }
+  .pair .food { width: 70px; margin: -6px -8px; }
+  .token { width: 100%; max-width: 96px; margin: 0 auto 10px; filter: drop-shadow(0 4px 6px rgba(22,33,58,.3)); }
+  .forage__grid .label { color: var(--ink); font-size: 13px; }
+
+  /* =============================== HOW TO PLAY =============================== */
+  .phase { margin-bottom: 40px; }
+  .phase__band { display: flex; align-items: center; gap: 24px; padding: 26px clamp(20px, 3vw, 34px); background-size: cover; background-position: center; position: relative; }
+  .phase__band--day { background-image: url(assets/wash-dawn.jpg); background-color: #d9a35c; color: var(--night); }
+  .phase__band--night { background-image: url(assets/wash-night.jpg); background-color: var(--night-2); color: var(--cream); box-shadow: inset 0 0 0 1px var(--gold); }
+  .phase__band img { width: 76px; height: 76px; flex-shrink: 0; }
+  .phase__band h3 { font: 400 clamp(32px, 4vw, 44px)/1 var(--f-display); -webkit-text-stroke: .7px currentColor; }
+  .phase__band--night h3 { color: var(--gold-hi); }
+  .phase__band p { margin-top: 8px; font-size: 17px; max-width: 64ch; }
+  .phase__band--night p { color: var(--cream-soft); }
+  .phase__pun { margin-left: auto; font-style: italic; font-size: 17px; white-space: nowrap; }
+  .phase__band--day .phase__pun { color: #5a3413; }
+  .phase__band--night .phase__pun { color: var(--gold); }
+  .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+  .step { display: grid; grid-template-columns: 84px 1fr; gap: 20px; align-items: center; padding: 22px 24px; background: var(--navy-card); border: 1px solid rgba(214,168,104,.55); }
+  .step img { width: 84px; height: 84px; }
+  .step h4 { margin: 0; font: 400 28px/1 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .5px currentColor; }
+  .step .line { font-style: italic; color: var(--gold); font-size: 15px; margin: 4px 0 8px; }
+  .step p { font-size: 16px; line-height: 1.5; color: var(--cream-soft); }
+
+  .ranger { display: grid; grid-template-columns: 200px 1fr; margin-top: 52px; background: url(assets/wash-dusk.jpg) center / cover, var(--brick); box-shadow: inset 0 0 0 1px var(--gold); }
+  .ranger__pic { position: relative; padding: 16px 0 16px 16px; }
+  .ranger__pic div { height: 100%; min-height: 230px; border-radius: 999px 999px 0 0 / 30% 30% 0 0; overflow: hidden; background: #fbf4e6; box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .ranger__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .ranger__txt { padding: 28px clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; }
+  .ranger__txt .label { color: var(--gold-hi); }
+  .ranger__txt h3 { font: 400 clamp(30px, 3.4vw, 40px)/1.05 var(--f-display); color: var(--cream); -webkit-text-stroke: .6px currentColor; margin: 8px 0 10px; }
+  .ranger__txt p { color: #f2dccb; font-size: 17px; max-width: 56ch; }
+  .ranger__sub { font-style: italic; color: var(--gold-hi) !important; font-size: 19px !important; margin-bottom: 10px; }
+
+  /* ================================== BOX ================================== */
+  .spread { margin-bottom: clamp(48px, 7vw, 80px); }
+  .spread.frame { background: #2a2a2e; }
+  .spread img { width: 100%; height: auto; }
+  .manifest { list-style: none; padding: 0; }
+  .manifest li { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(138,93,44,.35); }
+  .manifest .q { font: 400 30px/1 var(--f-display); color: var(--gold-deep); -webkit-text-stroke: .5px currentColor; font-variant-numeric: lining-nums; }
+  .manifest .i { font-size: 17px; line-height: 1.35; color: var(--ink); }
+  .manifest .t { color: var(--gold-deep); font-size: 12px; text-align: right; }
+  .stash-photo { margin-top: 36px; }
+  .stash-photo.frame { background: #b0a79c; }
+  .stash-photo img { width: 100%; height: auto; }
+
+  /* ================================== CTA ================================== */
+  .cta { text-align: center; overflow: hidden; }
+  .cta .hero__rays { top: 100%; width: 140%; opacity: .9; }
+  .cta .wrap { position: relative; }
+  .cta h2 { font-size: clamp(44px, 7vw, 84px); }
+  .cta .lede { margin: 18px auto 36px; max-width: 34em; color: var(--cream); }
+  .cta .signup { margin: 0 auto; }
+  .cta__fine { margin-top: 36px; font-size: 15px; color: var(--cream-soft); font-style: italic; }
+
+  /* ================================= FOOTER ================================= */
+  footer { background: var(--night-2); border-top: 1px solid rgba(214,168,104,.5); padding: 34px 0 30px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px 28px; }
+  .foot__brand { font: 700 15px/1 var(--f-label); letter-spacing: .16em; color: var(--cream); }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+  .foot nav a { font: 600 13px/1 var(--f-label); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-decoration: none; padding: 6px 0; }
+  .foot nav a:hover { color: var(--gold-hi); text-decoration: underline; text-underline-offset: 5px; }
+  .foot small { font-size: 14px; color: var(--cream-soft); }
+
+  /* ================================= POP-UP ================================= */
+  .pop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(6, 10, 20, .74); }
+  .pop[hidden] { display: none; }
+  .pop__card { background-clip: padding-box !important; position: relative; width: 100%; max-width: 560px; max-height: calc(100vh - 36px); overflow-y: auto; text-align: center; padding: 26px 22px 18px; background: url(assets/wash-night.jpg) center / cover padding-box, var(--night) padding-box; }
+  .pop__card img.seal { width: 84px; height: 84px; margin: 0 auto 10px; }
+  .pop__card h2 { font-size: clamp(34px, 6vw, 44px); }
+  .pop__card .lede { margin: 12px auto 22px; font-size: 17px; }
+  .pop__card .signup { margin: 0 auto; }
+  .pop__x { position: absolute; top: -10px; right: -10px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--gold-hi); cursor: pointer; display: grid; place-items: center; }
+  .pop__x svg { width: 18px; height: 18px; }
+  .pop__no { margin-top: 16px; border: 0; background: none; color: var(--cream-soft); font: 400 15px/1.4 var(--f-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pop:not([hidden]) { animation: cc-fade .35s ease-out; }
+    .pop:not([hidden]) .pop__card { animation: cc-rise .5s cubic-bezier(.16,1,.3,1); }
+  }
+  @keyframes cc-fade { from { opacity: 0; } }
+
+  /* =============================== RESPONSIVE =============================== */
+  @media (max-width: 1000px) {
+    .crimes { grid-template-columns: repeat(2, 1fr); }
+    .suspects { grid-template-columns: repeat(2, 1fr); }
+    .suspect, .suspect:nth-child(4), .suspect:nth-child(5) { grid-column: auto; }
+    .suspect:nth-child(5) { grid-column: 1 / -1; max-width: calc(50% - 14px); justify-self: center; }
+  }
+  @media (max-width: 860px) {
+    :root { --edge: 34px; }
+    .hero__grid { grid-template-columns: 1fr; grid-template-areas: "brand" "box" "copy"; }
+    .hero h1 img { margin: 0 auto; }
+    .hero__brand { text-align: center; }
+    .hero__box { width: min(78%, 400px); }
+    .hero__badge { right: -6%; }
+    .split, .split--rev { grid-template-columns: 1fr; }
+    .split--rev > :first-child { order: 0; }
+    .steps { grid-template-columns: 1fr; }
+    .phase__band { flex-wrap: wrap; }
+    .phase__pun { margin-left: 100px; }
+    .ranger { grid-template-columns: 1fr; }
+    .ranger__pic { padding: 16px 16px 0; }
+    .ranger__pic div { min-height: 0; aspect-ratio: 1; max-width: 260px; margin: 0 auto; }
+    .manifest-grid { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    .suspects, .crimes { grid-template-columns: 1fr; }
+    .suspect:nth-child(5) { max-width: none; }
+    .forage__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; }
+    .forage__grid .label { letter-spacing: .04em; font-size: 12px; }
+    .forage__head .line { display: none; }
+    .pair .die { width: 34px; } .pair .food { width: 54px; }
+    .signup__row { flex-direction: column; }
+    .signup .btn { width: 100%; }
+    .stats { gap: 16px 26px; }
+    .stat__icon { width: 34px; height: 34px; } .stat b { font-size: 28px; }
+    .phase__band img { width: 56px; height: 56px; }
+    .phase__pun { margin-left: 0; white-space: normal; }
+    .manifest li { grid-template-columns: 50px 1fr; }
+    .manifest .t { grid-column: 2; text-align: left; margin-top: -6px; }
+    .frame { border-width: 16px; border-image-width: 16px; }
+    .step { grid-template-columns: 64px 1fr; padding: 18px; } .step img { width: 64px; height: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fan" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M6,38 A34,34 0 0 1 74,38 M16,38 A24,24 0 0 1 64,38 M49.7,35.4 L72.8,29.2 M47.7,31.6 L66.0,16.1 M44.2,28.9 L54.4,7.2 M40.0,28.0 L40.0,4.0 M35.8,28.9 L25.6,7.2 M32.3,31.6 L14.0,16.1 M30.3,35.4 L7.2,29.2 M30,38 A10,10 0 0 1 50,38 M2,39 H78"/>
+  </symbol>
+  <symbol id="arr" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 5h16M12 1l4 4-4 4"/></symbol>
+</svg>
+
+<main>
+<!-- ================================ HERO ================================ -->
+<section class="wc wc--night hero" aria-labelledby="cc-title">
+  <div class="wrap hero__grid">
+    <div class="hero__brand">
+      <h1 id="cc-title"><img src="assets/cc-wordmark.png" width="1200" height="489" alt="Critter Crimes: A Central Park Syndicate" /></h1>
+    </div>
+
+    <div class="hero__boxwrap">
+      <div class="hero__rays" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__box" id="cc-box">
+        <img src="assets/box-cover.jpg" width="940" height="1196" alt="The Critter Crimes box cover: Lucy Guciano dashes across the Bow Bridge with a stolen gem while two rats row off with a painting below" />
+        <img class="hero__badge" src="assets/badge-figgie.png" alt="Boston FIG 2026 Figgie Winner, Hobby" />
+      </div>
+    </div>
+
+    <div class="hero__copy">
+      <p class="hero__tag">A board game of <em>cute</em> &amp; <em>cunning</em>.<br />1–5 players. 1930s Central Park. Endless Fun.</p>
+      <form class="signup" data-source="critter-crimes-A-hero" novalidate></form>
+      <a class="hero__more" href="#how">Read the rap sheet ↓</a>
+      <div class="stats">
+        <div class="stat"><i class="stat__icon" style="--src:url(assets/stat-players.png)" aria-hidden="true"></i><div><b>1–5</b><span>Players</span></div></div>
+        <div class="stat"><i class="stat__icon" style="--src:url(assets/stat-time.png)" aria-hidden="true"></i><div><b>60–90</b><span>Minutes</span></div></div>
+        <div class="stat"><i class="stat__icon" style="--src:url(assets/stat-ages.png)" aria-hidden="true"></i><div><b>13+</b><span>Ages</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EXPLORE THE SCENE OF THE CRIME ======================= -->
+<section class="wc wc--sky bleed">
+  <div class="wrap split">
+    <a class="explore" href="https://www.emberleafgames.com/explore-the-table" target="_top" aria-label="Explore the Park: open the interactive 3D table">
+      <div class="frame">
+        <div class="explore__img"><img src="assets/explore-the-park.jpg" alt="A game of Critter Crimes in progress on a picnic table: the Central Park board, player boards, cards, dice trays and the box" loading="lazy" /></div>
+        <span class="btn explore__cap">Explore the Park <svg class="arr"><use href="#arr"/></svg></span>
+      </div>
+    </a>
+    <div class="body">
+      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+      <h2>Explore the <em>scene of the crime.</em></h2>
+      <p class="lede" style="margin-top:20px">A game of Critter Crimes, caught mid-caper, left exactly as the Bark Ranger found it. Step up to the table in 3D! Spin the map around, lean in close and go over the evidence yourself.</p>
+      <p>Flip the cards and tokens, roll the food dice, and drive a getaway car up the street. Jump to the park, the Conservatory Garden or any boss's seat, and pull a card up close to read every word.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ VIDEO ================================ -->
+<section id="video" class="wc wc--teal bleed">
+  <div class="wrap" style="max-width:1060px">
+    <div class="head head--center">
+      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+      <h2>Roll the <em>Tape</em></h2>
+    </div>
+    <div class="frame">
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/Y8LoNJci4j0?rel=0&amp;modestbranding=1" title="Critter Crimes — Pitch Video" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="video-meta"><span>Three minutes in Central Park, 1932.</span><a href="https://youtu.be/Y8LoNJci4j0" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+  </div>
+</section>
+
+<!-- ============================ MAP + PITCH ============================ -->
+<section class="wc wc--night bleed">
+  <div class="wrap map-head">
+    <div class="head" style="margin-bottom:0">
+      <h2>Newly Renovated <em>Central Park.</em></h2>
+      <p class="lede">Every job goes down somewhere on this beauty — a hand-illustrated 1930s Central Park, end to end.</p>
+    </div>
+  </div>
+  <div class="map-band">
+    <div class="cc-map-window" role="img" aria-label="Central Park game board — a hand-illustrated panoramic map of 1930s Central Park, scrolling from West Side to East Side">
+      <div class="cc-map-track">
+        <img src="assets/map-strip.jpg" alt="" draggable="false" />
+        <img src="assets/map-strip.jpg" alt="" draggable="false" />
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap pitch" style="margin-top:var(--pad-y)">
+    <svg class="fan" style="margin:0 auto 22px" aria-hidden="true"><use href="#fan"/></svg>
+    <p class="pitch__quote">Some games are a walk in the park, but in this one, <em>you'll steal it.</em></p>
+    <p class="pitch__body">Cute critters hit hard times. In this asymmetric dice and worker-placement game for 1–5 players, you'll run a critter syndicate and fight for control of 1930s Central Park — New York City's up-and-coming 6th Burrow. By Day, walk the park harvesting food dice and materials. By Night, everyone pulls their crimes at once, and every job you pull off moves your crew in at the scene. But don't get too greedy. Your rivals might sic the Bark Ranger on your tail.</p>
+    <p class="pitch__sign">Signed, O. Capone — though he denies everything.</p>
+  </div>
+</section>
+
+<!-- =============================== SUSPECTS =============================== -->
+<section class="wc wc--sky bleed">
+  <div class="wrap">
+    <div class="head head--center">
+      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+      <h2>Meet the <em>Suspects.</em></h2>
+      <p class="lede">Five critters. Five rap sheets. One park, and not enough room for all of them.</p>
+    </div>
+    <div class="suspects" id="cc-suspects"></div>
+  </div>
+</section>
+
+<!-- ================================ MEEPLES ================================ -->
+<section class="wc wc--teal bleed">
+  <div class="wrap split split--rev">
+    <div class="body">
+      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+      <h2>The Usual <em>Suspects.</em></h2>
+      <p class="lede">Every critter — and the Bark Ranger himself — gets a meeple of their own. <strong>Six suspects</strong>, ready to stand tall on the board.</p>
+      <div class="tag-card"><b>6 meeples · 5 critters + 1 Bark Ranger</b><span>Owl · Rat · Turtle · Fox · Goose · Dog</span></div>
+    </div>
+    <div class="photo frame"><img src="assets/meeples-group.jpg" alt="The six Critter Crimes wooden meeples lined up in Central Park" loading="lazy" /></div>
+  </div>
+</section>
+
+<!-- ================================ CRIMES ================================ -->
+<section class="wc wc--night bleed">
+  <div class="wrap">
+    <div class="head">
+      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+      <h2>The Four <em>Crimes.</em></h2>
+      <p class="lede">Every crime card is a Racket, Recipe, Heist or Recruit, and each type rolls with one of your critter’s four skills. Every critter is better at some jobs than others. Hire Capos to sharpen the skills your crew leans on, and make every decision count.</p>
+    </div>
+    <div class="crimes" id="cc-crimes"></div>
+  </div>
+</section>
+
+<!-- ================================ FORAGE ================================ -->
+<section class="wc wc--sky bleed">
+  <div class="wrap">
+    <div class="head head--center">
+      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+      <h2>Forage the <em>Park.</em></h2>
+      <p class="lede">Five foods to fuel your dice. Five materials to lock into your burrows. The Park gives — if you can take it without getting pinched.</p>
+    </div>
+    <div class="forage">
+      <div class="frame">
+        <div class="forage__head"><h3>Food Dice</h3><span class="line"></span><span class="label">5 flavors · 12 each</span></div>
+        <div class="forage__grid" id="cc-foods"></div>
+      </div>
+      <div class="frame">
+        <div class="forage__head"><h3>Materials</h3><span class="line"></span><span class="label">5 types</span></div>
+        <div class="forage__grid" id="cc-mats"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== HOW TO PLAY ============================== -->
+<section id="how" class="wc wc--night bleed">
+  <div class="wrap">
+    <div class="head">
+      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+      <h2>How the Caper <em>Goes Down.</em></h2>
+      <p class="lede">Each round splits in two. By <strong style="color:var(--gold-hi)">Day</strong>, you explore and harvest. By <strong style="color:var(--gold-hi)">Night</strong>, everyone commits crimes at once, then cases the next job and fences the loot for points.</p>
+    </div>
+    <div id="cc-phases"></div>
+
+    <div class="ranger">
+      <div class="ranger__pic"><div><img src="assets/bark-ranger.jpg" alt="Bark Ranger" loading="lazy" /></div></div>
+      <div class="ranger__txt">
+        <h3>Beware the Bark Ranger</h3>
+        <p class="ranger__sub">The Law has a Wet Nose.</p>
+        <p>He is always out on patrol. Get Caught with dirty paws and he'll collar you: slip him a Capo, or you're off to Jail. And whoever's in last place can send him sniffing after a rival. Some say he's incorruptible, others say he has a price.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================== BOX ================================== -->
+<section class="wc wc--sky bleed">
+  <div class="wrap">
+    <div class="spread frame">
+      <img src="assets/component-spread-v3.jpg" loading="lazy"
+        alt="Every Critter Crimes component laid out in front of the game box: the Central Park board, Conservatory Garden board, crime cards, character cards, player boards, burrow discs, getaway cars, material tiles, food dice, Capo bottlecaps, the Day/Night token, meeples and the trash bag" />
+    </div>
+    <div class="split manifest-grid" style="grid-template-columns:.9fr 1.1fr;align-items:start">
+      <div>
+        <div class="head" style="margin-bottom:0">
+          <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+          <h2>What's in <em>the Stash.</em></h2>
+          <p class="lede">Everything the Precinct confiscated — and the publisher repackaged as components. Each box is the result of a successful raid. These are the game components.</p>
+        </div>
+        <div class="stash-photo frame"><img src="assets/hero-pieces.jpg" loading="lazy" alt="The Critter Crimes box standing upright with the five gang meeples, the crime deck, Capo bottlecaps and food dice in front of it" /></div>
+      </div>
+      <ul class="manifest" id="cc-manifest"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================================== CTA ================================== -->
+<section id="kickstarter" class="wc wc--night bleed cta">
+  <div class="hero__rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <svg class="fan" style="margin:0 auto 18px;width:120px;height:60px" aria-hidden="true"><use href="#fan"/></svg>
+    <h2>Join the <em>Syndicate.</em></h2>
+    <p class="lede">Critter Crimes is launching on Kickstarter. Get on the list. We'll holler the moment the Kickstarter drops — and you'll get the warm feeling of <em>aiding and abetting</em>.</p>
+    <form class="signup" data-source="critter-crimes-A" novalidate></form>
+    <p class="cta__fine">No critters were prosecuted in the making of this game.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot__brand">EMBER LEAF GAMES LLC</div>
+    <nav aria-label="Ember Leaf Games links">
+      <a href="https://www.instagram.com/emberleafgames/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/groups/fameandfortuneboardgame/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://boardgamegeek.com/boardgame/451315/critter-crimes" target="_blank" rel="noopener">BGG</a>
+      <a href="https://www.emberleafgames.com/contact" target="_top">Contact</a>
+    </nav>
+    <small>© 1932–MMXXVI · Hand-stamped in Brooklyn.</small>
+  </div>
+</footer>
+
+<!-- 5-second signup pop-up -->
+<div class="pop" id="cc-pop" hidden>
+  <div class="pop__card frame" role="dialog" aria-modal="true" aria-labelledby="cc-pop-title">
+    <button class="pop__x" type="button" aria-label="Close" data-close><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+    <img class="seal" src="assets/logo-gold.png" alt="" />
+    <h2 id="cc-pop-title">Join the <em>Syndicate.</em></h2>
+    <p class="lede">Psst. Over here. Get the word the moment Critter Crimes hits Kickstarter, plus launch-day perks for the crew.</p>
+    <form class="signup" data-source="critter-crimes-popup" novalidate></form>
+    <button class="pop__no" type="button" data-close>No thanks, I'll take my chances with the Bark Ranger</button>
+  </div>
+</div>
+
+<!-- Google Sheets webhook for the email signup form -->
+<script>window.SIGNUP_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw6W4rP37vb3hGlhk5mKKldUXJANpowdOTwaGmGc4XBe-5RsdRsl_vAnycFZUZ4Eit7/exec';</script>
+
+<script>
+(function () {
+  /* ------------------------------ content ------------------------------ */
+  var FOODS = [
+    { id: 'acorn', name: 'Acorns', icon: 'assets/icon-acorn.png', die: 'assets/die-acorn.png' },
+    { id: 'blueberry', name: 'Blueberries', icon: 'assets/icon-blueberry.png', die: 'assets/die-blueberry.png' },
+    { id: 'beetle', name: 'Beetles', icon: 'assets/icon-beetle.png', die: 'assets/die-beetle.png' },
+    { id: 'dandelion', name: 'Dandelions', icon: 'assets/icon-dandelion.png', die: 'assets/die-dandelion.png' },
+    { id: 'egg', name: 'Eggs', icon: 'assets/icon-egg.png', die: 'assets/die-egg.png' }
+  ];
+  var MATS = [
+    { name: 'Bark', token: 'assets/token-bark.png' }, { name: 'Grass', token: 'assets/token-grass.png' },
+    { name: 'Leaves', token: 'assets/token-leaves.png' }, { name: 'Mud', token: 'assets/token-mud.png' },
+    { name: 'Sticks', token: 'assets/token-sticks.png' }
+  ];
+  var FOOD = {}; FOODS.forEach(function (f) { FOOD[f.id] = f; });
+  var CAPO = { explore: 'assets/capo-explore.png', harvest: 'assets/capo-harvest.png', 'case': 'assets/capo-case.png', fence: 'assets/capo-fence.png' };
+
+  var CRITTERS = [
+    { no: 'No. 01', name: 'Owl Capone', species: 'Great Horned Owl · The Don', ability: 'Eyes Everywhere',
+      text: 'At the start of your Day, you may look at the top card of the crime deck or a random card in an opponent’s hand. You may swap it with a card in your hand.',
+      food: 'acorn', rap: 'Tax evasion. Smuggling pellets. Out-of-towner.', img: 'assets/owl-capone-v2.jpg' },
+    { no: 'No. 02', name: 'Tommy Lucheese', species: 'Pack Rat · The Squealer', ability: 'Trash Cache',
+      text: 'At the start of your Day, you may take 1 random die from the trash, roll it, and add it to your cache.',
+      food: 'blueberry', rap: 'Cheese theft × 47. Squealing. Excessive whiskering.', img: 'assets/tommy-lucheese-v2.jpg' },
+    { no: 'No. 03', name: 'Tony Shellprano', species: 'Snapping Turtle · Mob Muscle', ability: 'Shell Game',
+      text: 'At the start of your Day, you may swap any die in play with another die of its color.',
+      food: 'beetle', rap: 'Extortion. Shell-game fraud. Loitering on lily pads.', img: 'assets/tony-shellprano-v2.jpg' },
+    { no: 'No. 04', name: 'Vixcent Mangano', species: 'Red Fox · The Fixer', ability: 'Fox and the Pound',
+      text: 'At the start of your Day, you may reduce any die in play by up to 3, then raise any other die by that amount.',
+      food: 'egg', rap: 'Art theft. Identity theft. Theft theft.', img: 'assets/vixcent-mangano-v2.jpg' },
+    { no: 'No. 05', name: 'Lucy Guciano', species: 'Flapper Goose · Lady Luck', ability: 'Distracting Honk',
+      text: 'At the start of your Day, you may reveal a card from your hand to gain 1 Capo of its type until your next Day.',
+      food: 'dandelion', rap: 'Honking with intent. Loan-feathering. Allegedly armed.', img: 'assets/lucy-guciano-v2.jpg' }
+  ];
+
+  var CRIMES = [
+    { name: 'Racket', skill: 'Explore', line: 'run the numbers.', cap: CAPO.explore, card: 'assets/card-racketeering.png', cardName: 'Racketeering',
+      desc: 'Use your Explore skill to commit Racket crimes whose abilities fire automatically whenever their condition is met.' },
+    { name: 'Recipe', skill: 'Harvest', line: 'a little something on the side.', cap: CAPO.harvest, card: 'assets/card-beetle-mezcal.png', cardName: 'Beetle Mezcal',
+      desc: 'Use your Harvest skill to commit Recipe crimes that let you break the rules of your crime rolls.' },
+    { name: 'Heist', skill: 'Fence', line: 'clean money. dirty paws.', cap: CAPO.fence, card: 'assets/card-great-catsby.png', cardName: 'The Great Catsby',
+      desc: 'Use your Fence skill to commit Heist crimes that pay off big the moment you stash a die on them.' },
+    { name: 'Recruit', skill: 'Case', line: 'every gang needs muscle.', cap: CAPO['case'], card: 'assets/card-carlo-lambino.png', cardName: 'Carlo Lambino',
+      desc: 'Use your Case skill to commit Recruit crimes that lend a hand at the start of every Day.' }
+  ];
+
+  var PHASES = [
+    { id: 'day', name: 'Day', icon: 'assets/icon-day.png', pun: 'rise & swindle.',
+      intro: 'One critter at a time, walk the park: scout the grounds, scoop up food dice and materials, and set up your next job.',
+      steps: [
+        { name: 'Explore', line: 'casé the joint.', cap: CAPO.explore, desc: 'Move your critter up to your Explore in steps across the park. Where you stop, collect a material, a Capo or a fresh crime card.' },
+        { name: 'Harvest', line: 'a good day to gather.', cap: CAPO.harvest, desc: 'Pick up food dice along your path, up to your Harvest, then store them on your crime cards to power their abilities.' }
+      ] },
+    { id: 'night', name: 'Night', icon: 'assets/icon-night.png', pun: 'crime sleeps late.',
+      intro: 'Everyone strikes at once. Pick a crime in secret, flip on “crime time!”, and roll. Beat the cost and your crew moves in at the scene. Come up short and you’re Caught.',
+      steps: [
+        { name: 'Case', line: 'every job starts with a plan.', cap: CAPO['case'], desc: 'Once everyone has passed, draw crime cards equal to your Case to line up tomorrow night’s jobs.' },
+        { name: 'Fence', line: 'clean money. dirty paws.', cap: CAPO.fence, desc: 'Drain points from every die stored on your cards, up to your Fence each, and drive your getaway car up the street.' }
+      ] }
+  ];
+
+  var BOX = [
+    ['1', 'Central Park game board + Conservatory Garden board', ''],
+    ['5', 'Player boards, player cards & player aid cards', 'one set per critter'],
+    ['60', 'Food dice', '5 flavors'],
+    ['60', 'Crime Cards', 'racket · recipe · heist · recruit'],
+    ['45', 'Material tokens', '5 types'],
+    ['20', 'Capo bottlecaps', '4 modifiers'],
+    ['45', 'Burrow discs', '9 per player'],
+    ['6', 'Meeples — 5 critters + the Bark Ranger', ''],
+    ['5', 'Antique getaway cars', 'score markers'],
+    ['1', 'Day/Night token, trash bag & rulebook', '']
+  ];
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function $(id) { return document.getElementById(id); }
+
+  $('cc-suspects').innerHTML = CRITTERS.map(function (c) {
+    var f = FOOD[c.food];
+    return '<article class="suspect frame">' +
+      '<div class="suspect__arch"><img src="' + c.img + '" alt="' + esc(c.name) + '" loading="lazy" /><span class="suspect__no label">' + c.no + '</span></div>' +
+      '<div class="suspect__body"><h3>' + esc(c.name) + '</h3><p class="suspect__sp">' + esc(c.species) + '</p>' +
+      '<div class="mo"><p class="label">' + esc(c.ability) + '</p><p>' + esc(c.text) + '</p></div>' +
+      '<div class="prefers"><img src="' + f.icon + '" alt="" loading="lazy" /><div><span class="label">Prefers</span><b>' + f.name + '</b></div></div>' +
+      '<p class="rap"><b>Rap</b>' + esc(c.rap) + '</p></div></article>';
+  }).join('');
+
+  $('cc-crimes').innerHTML = CRIMES.map(function (a) {
+    return '<article class="crime frame"><div class="crime__top"><img src="' + a.cap + '" alt="" loading="lazy" /><div><h3>' + a.name + '</h3>' +
+      '<p class="label crime__skill">Skill · ' + a.skill + '</p></div></div>' +
+      '<img class="crime__card" src="' + a.card + '" alt="' + esc(a.cardName) + ' card" loading="lazy" />' +
+      '<p class="crime__name">' + esc(a.cardName) + '</p><p class="crime__line">“' + esc(a.line) + '”</p><p>' + esc(a.desc) + '</p></article>';
+  }).join('');
+
+  $('cc-foods').innerHTML = FOODS.map(function (f) {
+    return '<div><div class="pair"><img class="die" src="' + f.die + '" alt="' + f.name + ' die" loading="lazy" /><img class="food" src="' + f.icon + '" alt="" loading="lazy" /></div><span class="label">' + f.name + '</span></div>';
+  }).join('');
+  $('cc-mats').innerHTML = MATS.map(function (m) {
+    return '<div><img class="token" src="' + m.token + '" alt="' + m.name + ' material token" loading="lazy" /><span class="label">' + m.name + '</span></div>';
+  }).join('');
+
+  $('cc-phases').innerHTML = PHASES.map(function (p) {
+    return '<div class="phase"><div class="phase__band phase__band--' + p.id + '"><img src="' + p.icon + '" alt="" />' +
+      '<div><h3>' + p.name + ' Phase</h3><p>' + esc(p.intro) + '</p></div><span class="phase__pun">“' + esc(p.pun) + '”</span></div>' +
+      '<div class="steps">' + p.steps.map(function (s) {
+        return '<div class="step"><img src="' + s.cap + '" alt="" loading="lazy" /><div><h4>' + s.name + '</h4><p class="line">“' + esc(s.line) + '”</p><p>' + esc(s.desc) + '</p></div></div>';
+      }).join('') + '</div></div>';
+  }).join('');
+
+  $('cc-manifest').innerHTML = BOX.map(function (b) {
+    return '<li><span class="q">×' + b[0] + '</span><span class="i">' + esc(b[1]) + '</span>' + (b[2] ? '<span class="label t">' + esc(b[2]) + '</span>' : '<span></span>') + '</li>';
+  }).join('');
+
+  /* ------------------------------ signup ------------------------------ */
+  var ARR = '<svg class="arr" aria-hidden="true"><use href="#arr"/></svg>';
+  document.querySelectorAll('form.signup').forEach(function (form) {
+    var source = form.getAttribute('data-source');
+    form.innerHTML = '<div class="signup__row"><input type="email" name="email" required autocomplete="email" placeholder="your.email@hideout.gov" aria-label="Email address" />' +
+      '<button class="btn" type="submit">Sign up ' + ARR + '</button></div><p class="signup__err" role="alert" hidden></p>';
+    var input = form.querySelector('input'), btn = form.querySelector('button'), err = form.querySelector('.signup__err');
+    input.addEventListener('input', function () { err.hidden = true; });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { err.textContent = 'That email looks off. Check it and try again.'; err.hidden = false; input.focus(); return; }
+      btn.disabled = true; input.disabled = true; btn.innerHTML = 'Sending…';
+      var payload = { email: value, source: source, timestamp: new Date().toISOString() };
+      var url = window.SIGNUP_WEBHOOK_URL;
+      var send = url
+        ? fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        : Promise.resolve().then(function () { var l = JSON.parse(localStorage.getItem('cc_signups') || '[]'); l.push(payload); localStorage.setItem('cc_signups', JSON.stringify(l)); });
+      send.then(function () {
+        try { localStorage.setItem('cc_signed_up', '1'); } catch (e2) {}
+        var ok = document.createElement('div'); ok.className = 'signup__ok'; ok.setAttribute('role', 'status');
+        ok.innerHTML = '<strong>You\'re on the list.</strong><p>Filed under “Accomplices.” We\'ll holler before the Kickstarter drops. Don\'t tell the Bark Ranger.</p>';
+        form.replaceWith(ok);
+      }).catch(function () {
+        err.textContent = 'That didn’t go through. Check your connection and try again.'; err.hidden = false;
+        btn.disabled = false; input.disabled = false; btn.innerHTML = 'Sign up ' + ARR;
+      });
+    });
+  });
+
+  /* ------------------------------ pop-up ------------------------------ */
+  var pop = $('cc-pop'), lastFocus = null;
+  function popupAllowed() {
+    try {
+      if (localStorage.getItem('cc_signed_up')) return false;
+      var t = Number(localStorage.getItem('cc_popup_closed') || 0);
+      return !t || (Date.now() - t) > 14 * 864e5;
+    } catch (e) { return true; }
+  }
+  function closePop() {
+    try { localStorage.setItem('cc_popup_closed', String(Date.now())); } catch (e) {}
+    pop.hidden = true; if (lastFocus) lastFocus.focus();
+  }
+  if (popupAllowed()) setTimeout(function () {
+    if (!popupAllowed()) return;
+    lastFocus = document.activeElement; pop.hidden = false;
+    var i = pop.querySelector('input'); if (i) i.focus({ preventScroll: true });
+  }, 5000);
+  pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('[data-close]')) closePop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) closePop(); });
+
+  /* ------------------- box cover: tilt toward the pointer ------------------- */
+  var box = $('cc-box');
+  if (box && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    var wrap = box.parentNode;
+    wrap.addEventListener('pointermove', function (e) {
+      var r = wrap.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      box.style.setProperty('--ry', (x * 14 - 4).toFixed(2) + 'deg');
+      box.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+    });
+    wrap.addEventListener('pointerleave', function () { box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); });
+  }
+})();
+</script>
+</body>
+</html>
