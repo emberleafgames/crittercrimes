@@ -161,9 +161,9 @@ function fromAddress_(from) {
 function markUnsubscribed_(sheet, email) {
   const last = sheet.getLastRow();
   if (last < 1) return;
-  const first = String(sheet.getRange(1, 2).getValue());
-  if (!/@/.test(first) && !sheet.getRange(1, UNSUB_COL).getValue()) sheet.getRange(1, UNSUB_COL).setValue('Unsubscribed');
   const vals = sheet.getRange(1, 2, last, 1).getValues();
+  const hdr = vals.findIndex(r => String(r[0]).trim().toLowerCase() === 'email');
+  if (hdr >= 0 && !sheet.getRange(hdr + 1, UNSUB_COL).getValue()) sheet.getRange(hdr + 1, UNSUB_COL).setValue('Unsubscribed');
   let found = false;
   vals.forEach((r, i) => {
     if (String(r[0]).trim().toLowerCase() === email) {
