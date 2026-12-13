@@ -57,7 +57,7 @@ function sendWelcome_(email) {
 <div style="background:#f5e5cc;padding:24px 0;font-family:Georgia,'Times New Roman',serif;color:#2b2118">
   <div style="max-width:560px;margin:0 auto;background:#fffaf0;border:2px solid #ac7c2e;border-radius:10px;overflow:hidden">
     <div style="background:#1b1418;padding:12px;text-align:center">
-      <img src="${LOGO_URL}" alt="Critter Crimes: A Central Park Syndicate" width="96" height="96" style="width:96px;height:96px;display:inline-block">
+      <img src="${LOGO_URL}" alt="Critter Crimes: A Central Park Syndicate" width="96" style="width:96px;height:auto;display:inline-block">
     </div>
     <div style="padding:18px 28px 8px;font-size:16px;line-height:1.55">
       <p style="font-size:20px;margin:0 0 12px"><b>Welcome to the Syndicate, pal.</b></p>
