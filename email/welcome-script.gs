@@ -5,7 +5,7 @@
 const WELCOME_SUBJECT = "Welcome to the Gang!";
 const LOGO_URL = 'https://images.squarespace-cdn.com/content/65ca8727aa2feb651dfe2779/52a49494-27fe-4a71-a91f-a1727375e736/cc-logo-gold.png';
 const IMG = 'https://cdn.jsdelivr.net/gh/emberleafgames/crittercrimes@7f6748b50c3a6fe05b8dcfa140124b2c97df655d/email/';
-const IMG2 = 'https://cdn.jsdelivr.net/gh/emberleafgames/crittercrimes@COMMIT/email/';
+const IMG2 = 'https://cdn.jsdelivr.net/gh/emberleafgames/crittercrimes@0e03b9bea70b31170ca0bad3c3eb1beae0b1f388/email/';
 const KICKSTARTER_URL = 'https://www.kickstarter.com/projects/emberleafgames/critter-crimes-a-central-park-syndicate?ref=dbgrdh';
 const PORTAL_URL = 'https://www.emberleafgames.com/explore-the-table';
 const INSTAGRAM_URL = 'https://www.instagram.com/emberleafgames/';
