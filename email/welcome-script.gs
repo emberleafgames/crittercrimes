@@ -195,7 +195,7 @@ function cleanupFirstUnsubscribeRun() {
     const src = String(sheet.getRange(r, 3).getValue());
     if (src === 'unsubscribe reply (not on list)') { sheet.deleteRow(r); removedRows++; continue; }
     const d = sheet.getRange(r, UNSUB_COL).getValue();
-    if (d instanceof Date) { sheet.getRange(r, UNSUB_COL).clearContent(); cleared++; }
+    if (d instanceof Date && d.getTime() >= new Date('2026-12-13T13:40:00Z').getTime()) { sheet.getRange(r, UNSUB_COL).clearContent(); cleared++; }
   }
   console.log('Unlabeled threads: ' + unlabeled + ', removed rows: ' + removedRows + ', cleared unsubscribe dates: ' + cleared);
 }
