@@ -62,12 +62,12 @@ function sendWelcome_(email) {
     <div style="padding:18px 28px 8px;font-size:16px;line-height:1.55">
       <p style="font-size:20px;margin:0 0 12px"><b>Welcome to the Syndicate, pal.</b></p>
       <p>Thanks for signing up! You're now on the inside track to steal your Early Bird copy of <b>Critter Crimes: A Central Park Syndicate</b>.</p>
-      <p>You've evaded the Bark Ranger, spent a little time in the clink, and you're ready for the big score. Follow us on Kickstarter:</p>
+      <p>You've evaded the Bark Ranger, spent a little time in the clink, and you're ready for the big score. Follow us on Kickstarter Today:</p>
       <p style="text-align:center;margin:22px 0">
         <a href="${KICKSTARTER_URL}" style="display:inline-block;background:#05ce78;color:#ffffff;text-decoration:none;padding:10px 22px;border-radius:6px;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;letter-spacing:.3px"><img src="${IMG}ks_k.png" alt="" width="20" height="20" style="vertical-align:middle;border:0;width:20px;height:20px;margin-right:8px">Follow us on Kickstarter</a>
       </p>
-      <p><b>What happens next?</b> We'll email you when the Kickstarter is about to launch, so you can grab the early-bird pledge before it's gone. No spam; just big news, sneak peeks and the occasional pun.</p>
-      <p>Want to experience Critter Crimes even before you get your little mitts on it? Interact live with our new 3D game portal.</p>
+      <p><b>What happens next?</b> We'll email you when the Kickstarter is about to launch, so you can grab the early-bird pledge before it's gone. No spam; just big news, sneak peeks, and the occasional pun.</p>
+      <p>Want to experience Critter Crimes even before you get your little mitts on it? Interact with it live with our new 3D game portal.</p>
       <p style="margin:18px 0 6px"><a href="${PORTAL_URL}" style="text-decoration:none"><img src="${IMG2}explore.jpg" alt="Explore the Park: the Critter Crimes table in 3D" width="504" style="display:block;width:100%;max-width:504px;height:auto;border:2px solid #ac7c2e;border-radius:8px"></a></p>
       <p style="text-align:center;margin:22px 0">
         <a href="${PORTAL_URL}" style="display:inline-block;background:#ac7c2e;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:6px;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;letter-spacing:.3px">Explore the Table in 3D</a>
@@ -86,9 +86,9 @@ function sendWelcome_(email) {
 </div>`;
   const text = "Welcome to the Syndicate, pal.\n\n" +
     "Thanks for signing up! You're now on the inside track to steal your Early Bird copy of Critter Crimes: A Central Park Syndicate.\n\n" +
-    "You've evaded the Bark Ranger, spent a little time in the clink, and you're ready for the big score. Follow us on Kickstarter: " + KICKSTARTER_URL + "\n\n" +
-    "What happens next? We'll email you when the Kickstarter is about to launch, so you can grab the early-bird pledge before it's gone. No spam; just big news, sneak peeks and the occasional pun.\n\n" +
-    "Want to experience Critter Crimes even before you get your little mitts on it? Interact live with our new 3D game portal: " + PORTAL_URL + "\n\n" +
+    "You've evaded the Bark Ranger, spent a little time in the clink, and you're ready for the big score. Follow us on Kickstarter Today: " + KICKSTARTER_URL + "\n\n" +
+    "What happens next? We'll email you when the Kickstarter is about to launch, so you can grab the early-bird pledge before it's gone. No spam; just big news, sneak peeks, and the occasional pun.\n\n" +
+    "Want to experience Critter Crimes even before you get your little mitts on it? Interact with it live with our new 3D game portal: " + PORTAL_URL + "\n\n" +
     "Got a question, or want to playtest? Just hit reply. It comes straight to me.\n\n" +
     "Capisce?\nBrian Picarillo\nEmber Leaf Games, Maine\n\n" +
     "Instagram: " + INSTAGRAM_URL + "\nDiscord: " + DISCORD_URL + "\nFacebook: " + FACEBOOK_URL + "\nWebsite: " + WEBSITE_URL + "\n\n" +
