@@ -296,6 +296,7 @@
   .mo p { font-size: 16px; line-height: 1.55; }
   .prefers { display: flex; align-items: center; gap: 12px; }
   .prefers img { width: 88px; height: 88px; flex-shrink: 0; margin: -14px -8px -14px -14px; }
+  .prefers img.die { width: 44px; height: 44px; margin: 0 2px 0 -6px; filter: drop-shadow(1px 3px 3px rgba(0,0,0,.45)); }
   .prefers .label { color: var(--cream-soft); font-size: 12px; }
   .prefers b { display: block; font: 600 18px/1.2 var(--f-body); color: var(--cream); }
   .rap { padding-top: 14px; padding-bottom: 8px; font-size: 15.5px; color: var(--cream-soft); line-height: 1.5; }
@@ -827,7 +828,7 @@
       '<div class="suspect__arch"><img src="' + c.img + '" alt="' + esc(c.name) + ', ' + esc(c.species.split(' · ')[0]) + '" loading="lazy" /></div>' +
       '<div class="suspect__head"><span class="suspect__no label">' + c.no + '</span><h3>' + esc(c.name) + '</h3><p class="suspect__sp">' + esc(c.species) + '</p></div>' +
       '<div class="mo"><p class="label">' + esc(c.ability) + '</p><p>' + esc(c.text) + '</p></div>' +
-      '<div class="prefers"><img src="' + f.icon + '" alt="" loading="lazy" /><div><span class="label">Favorite Food</span><b>' + f.name + '</b></div></div>' +
+      '<div class="prefers"><img src="' + f.icon + '" alt="" loading="lazy" /><img class="die" src="' + f.die + '" alt="' + f.name + ' die" loading="lazy" /><div><span class="label">Favorite Food</span><b>' + f.name + '</b></div></div>' +
       '<p class="rap"><b>Alleged charges</b>' + esc(c.rap) + '</p></article>';
   }).join('');
 
