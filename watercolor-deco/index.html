@@ -190,7 +190,7 @@
     --d: 32.5cqw;              /* box depth: 975 / 3000 of the width */
     position: relative; margin: 0 auto; width: min(100%, 440px); aspect-ratio: 3000 / 3900;
     container-type: inline-size; transform-style: preserve-3d;
-    transform: perspective(1600px) rotateY(var(--ry, -26deg)) rotateX(var(--rx, -7deg));
+    transform: perspective(1600px) rotateY(var(--ry, -6deg)) rotateX(var(--rx, 2deg));
     transition: transform .7s cubic-bezier(.2,.8,.2,1);
   }
   .box3d__face { position: absolute; display: block; backface-visibility: hidden; background: #0c1220; }
@@ -219,9 +219,9 @@
   }
   @media (prefers-reduced-motion: reduce) { .hero__rays { animation: none; } .hero__box { transition: none; } }
   @keyframes cc-rise { from { opacity: 0; translate: 0 18px; } }
-  @property --ry { syntax: '<angle>'; inherits: false; initial-value: -26deg; }
-  @property --rx { syntax: '<angle>'; inherits: false; initial-value: -7deg; }
-  @keyframes cc-sway { 0% { --ry: -36deg; --rx: -5deg; } 100% { --ry: -18deg; --rx: -9deg; } }
+  @property --ry { syntax: '<angle>'; inherits: false; initial-value: -6deg; }
+  @property --rx { syntax: '<angle>'; inherits: false; initial-value: 2deg; }
+  @keyframes cc-sway { 0% { --ry: -10deg; --rx: 3deg; } 100% { --ry: -2deg; --rx: 1deg; } }
   @media (prefers-reduced-motion: no-preference) {
     .hero__box { animation: cc-sway 6s ease-in-out infinite alternate; }
     .hero__box.is-tilting { animation: none; }
@@ -903,8 +903,8 @@
     wrap.addEventListener('pointermove', function (e) {
       var r = wrap.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      box.style.setProperty('--ry', (x * 30 - 22).toFixed(2) + 'deg');
-      box.style.setProperty('--rx', (-7 - y * 12).toFixed(2) + 'deg');
+      box.style.setProperty('--ry', (x * 16 - 6).toFixed(2) + 'deg');
+      box.style.setProperty('--rx', (2 - y * 8).toFixed(2) + 'deg');
     });
     wrap.addEventListener('pointerleave', function () { box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); box.classList.remove('is-tilting'); });
   }
