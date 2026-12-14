@@ -88,7 +88,8 @@ for k in range(1, n + 1):
     key(lucy.ob, t + STEP * 0.5, mid, Euler((lr.x, lr.y + w * 0.6, lr.z + w), 'XYZ'))
     key(lucy.ob, t + STEP, b, lr); t += STEP
 TARRIVE = t
-key(lucy.ob, T0 + DUR + 0.5, steps[-1], lr)
+key(lucy.ob, T0 + DUR, steps[-1], lr)          # hold inside the cleared window: How To Play's later hop keys
+                                                # (Great Hill > North Woods) sit just past it and pulled her north (v2 bug)
 print('walk: steps', n, 'path mm', round(tot / MM, 1), 'arrive', round(TARRIVE - T0, 2), flush=True)
 
 # -- the Bark token: out of the ground at the East Hill circle, pops up off the board, hovers tilted to the camera
@@ -111,7 +112,7 @@ clear(cam_obj)
 def shot(dy_mm, w): return (NM.x + 14 * MM, NM.y + dy_mm * MM, w)    # path sits left of centre, card on the right
 CAM.cur = None
 CAM._key(T0 - 0.2, shot(-24, 0.125)); CAM._key(T0 + 2.6, shot(-24, 0.125))
-CAM._key(TARRIVE + 0.1, shot(-50, 0.125)); CAM._key(T0 + DUR + 0.5, shot(-52, 0.122))
+CAM._key(TARRIVE + 0.1, shot(-50, 0.125)); CAM._key(T0 + DUR, shot(-52, 0.122))
 
 for ob in [lucy.ob, tok, cam_obj] + [dice[('North Meadow', i)].ob for i in (0, 1)]:
     for fc in fcurves_of(ob):
@@ -201,7 +202,7 @@ if W.stills:
 if W.render:
     for v in ('explore', 'harvest'):
         variant(v)
-        fd = os.path.join(W.out, v, 'frames2'); os.makedirs(fd, exist_ok=True)
+        fd = os.path.join(W.out, v, 'frames3'); os.makedirs(fd, exist_ok=True)
         for f in range(F(T0), F(T0 + DUR) + 1):
             p = os.path.join(fd, f'f_{f - F(T0):04d}.png')
             if os.path.exists(p): continue
