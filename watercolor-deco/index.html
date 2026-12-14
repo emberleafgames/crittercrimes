@@ -86,12 +86,16 @@
     border-image: var(--frame-gold) 32 / 22px stretch;
   }
   .wc--sky .frame { border-image-source: var(--frame-deep); }
-  /* photo frames: like the box cover, the picture runs to the edge and the gold frame is laid over it */
-  .frame--fill { --fw: 22px; border: 0; border-image: none; background: none !important; }
+  /* photo frames: the picture sits right inside a single gold line with stepped corners (no gap, nothing over the picture) */
+  .frame--fill { border: 0; border-image: none; background: none !important; padding: 0; }
   .frame--fill::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    border: var(--fw) solid transparent; border-image: var(--frame-gold) 32 / var(--fw) stretch; }
-  .wc--sky .frame--fill::after { border-image-source: var(--frame-deep); }
-  .frame--fill > :first-child { display: block; }
+    border: 20px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23C8935A' stroke-width='3'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E") 20 / 20px stretch; }
+  .wc--sky .frame--fill::after { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%239A6A36' stroke-width='3'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E"); }
+  .frame--fill::before { content: ""; position: absolute; inset: -5px; z-index: 2; pointer-events: none;
+    border: 20px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23C8935A' stroke-width='2'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E") 20 / 20px stretch; }
+  .wc--sky .frame--fill::before { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%239A6A36' stroke-width='2'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E"); }
+  .frame--fill > :first-child { display: block; margin: 3px; --n: 8px;
+    clip-path: polygon(var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n), 100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%, var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n)); }
   .explore__cap { z-index: 3; }
 
   /* ---------- Headings ---------- */
@@ -414,7 +418,7 @@
     .manifest li { grid-template-columns: 50px 1fr; }
     .manifest .t { grid-column: 2; text-align: left; margin-top: -6px; }
     .frame { border-width: 16px; border-image-width: 16px; }
-    .frame--fill { --fw: 16px; border-width: 0; }
+    .frame--fill { border-width: 0; }
     .step { grid-template-columns: 64px 1fr; padding: 18px; } .step img { width: 64px; height: 64px; }
   }
 </style>
@@ -440,7 +444,7 @@
       <div class="hero__rays" aria-hidden="true"></div>
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__box" id="cc-box">
-        <img src="assets/box-cover.jpg" width="940" height="1196" alt="The Critter Crimes box cover: Lucy Guciano dashes across the Bow Bridge with a stolen gem while two rats row off with a painting below" />
+        <img src="assets/box-cover.jpg" width="940" height="1222" alt="The Critter Crimes box cover: Lucy Guciano dashes across the Bow Bridge with a stolen gem while two rats row off with a painting below" />
         <img class="hero__badge" src="assets/badge-figgie.png" alt="Boston FIG 2026 Figgie Winner, Hobby" />
       </div>
     </div>
