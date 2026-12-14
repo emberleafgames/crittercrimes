@@ -1,7 +1,12 @@
-"""Fence Tick - website clip for the Fence step (Brian, 12/14 comment on the deco draft).
-Angled 3D view of two cards on the table: Vixcent Mangano (left; his Fence value 2 next to the Fence Capo glows,
-glow drawn in post from fence_proj.json) and the heist Persistence of Meowmory (right) with a brown (acorn) die on its
-food square. The die ticks down 5 -> 4 -> 3, a gold +1 rising off it each tick: Fence 2 drains 2 points.
+"""Fence Tick v3 - website clip for the Fence step (Brian, 12/14 comments on the deco draft).
+Angled 3D view of two cards on the table: Vixcent Mangano (left; her Fence value 2 next to the Fence Capo glows
+orange, box drawn in post from fence_proj.json) and the heist Persistence of Meowmory (right) with a brown (acorn) die
+on its food square. The die ticks down 5 -> 4 -> 3, a gold +1 rising off it each tick: Fence 2 drains 2 points.
+v3 (Brian's comment on v2):
+  - a strip of the map's street (E 22nd .. E 26th, cut from Central Park Map.png) runs along the bottom edge,
+    under the cards; Vixcent's score car hops E 23rd -> E 24th -> E 25th, one hop per tick / +1
+  - each tick a Flame Capo, as the new 3D metallic bottlecap (Tokens/Capo Flame 3D.blend), pops up out of the
+    Fence icon on her card; the second one bumps the first up and they settle into a floating stack of 2
 
 blender -b --factory-startup --python-exit-code 1 -P "Fence Tick.py" -- --root "<Asset Spread>" --out <dir> [--stills] [--render]
 """
@@ -9,17 +14,19 @@ import sys, os, math, json, argparse
 argv = sys.argv[sys.argv.index('--') + 1:]
 ap = argparse.ArgumentParser(); ap.add_argument('--root', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--stills', action='store_true'); ap.add_argument('--render', action='store_true')
-ap.add_argument('--samples', type=int, default=24)
+ap.add_argument('--samples', type=int, default=24); ap.add_argument('--frames', default='frames3')
+ap.add_argument("--only-still", type=float, nargs="*"); ap.add_argument('--still-samples', type=int, default=12); ap.add_argument('--still-pct', type=int, default=50)
 A = ap.parse_args(argv); R = A.root
 sys.path.insert(0, os.path.join(R, 'Scripts'))
-import bpy
-from mathutils import Vector, Euler
+import bpy, mathutils
+from mathutils import Vector, Euler, Matrix
 import ccblend as cc
 FPS, MM = 24, 0.001
 rad = math.radians
 def F(t): return int(round(t * FPS)) + 1
 DUR = 6.5
-cc.new_file(); sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start = 1; sc.frame_end = F(DUR)
+NF = F(DUR)
+cc.new_file(); sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start = 1; sc.frame_end = NF
 
 IMG_W, IMG_H, CARD_T = 0.0696, 0.0946, 0.32 * MM
 DIE_Z = CARD_T + 0.006
@@ -35,6 +42,13 @@ def kf(o, t, loc=None, rot=None, scl=None):
     if loc is not None: o.location = Vector(loc); o.keyframe_insert('location', frame=f)
     if rot is not None: o.rotation_euler = rot; o.keyframe_insert('rotation_euler', frame=f)
     if scl is not None: o.scale = (scl,) * 3; o.keyframe_insert('scale', frame=f)
+def fcurves_of(ob):
+    act = ob.animation_data.action
+    try:
+        return act.fcurves
+    except AttributeError:                       # Blender 5 layered actions
+        return act.layers[0].strips[0].channelbags[0].fcurves
+PERFRAME = set()                                 # objects keyed every frame (keep LINEAR)
 
 cam, tgt = cc.studio(target=(0, 0, 0), cam_loc=(0, -1, 1.5), lens=50,
                      floor_rgba=cc.srgb('#1B1418'), world_rgba=cc.srgb('#C69C5B'), world_strength=0.06,
@@ -47,22 +61,46 @@ cam.data.clip_start = 0.004
 VIX = Vector((-0.0385, 0.0, 0.0002)); HEIST = Vector((0.0385, 0.0, 0.0002))
 link('Cards', 'CARD', 'Vixcent Mangano', VIX, (0, 0, rad(2)), name='Vixcent')
 link('Cards', 'CARD', 'Persistence of Meowmory', HEIST, (0, 0, rad(-2)), name='Heist')
+MV = Matrix.Translation(VIX) @ Matrix.Rotation(rad(2), 4, 'Z')          # Vixcent card frame
+def vix_pt(u, v, z):
+    return MV @ Vector(((u - 0.5) * IMG_W, (0.5 - v) * IMG_H, z))
 
-# camera: angled 3D view from the front left, slow drift in
+# ------------------------------------------------------------------ street strip (bottom of the Central Park Map)
+MAP_PNG = os.path.join(R, 'Textures', 'Boards', 'Central Park Map.png')
+MAP_PXW, MAP_PXH = 7803, 2003
+PX = 990.6 / MAP_PXW * MM                       # metres per map pixel
+BOARD_T = 2.0 * MM
+def street_px(k): return 115.5 + (k - 1) * 154.5     # same as How To Play v4 street(k)
+LANE_PY = 1883
+SX0 = street_px(24)                              # E 24th sits at world x = 0
+X0, X1 = SX0 - 1100, SX0 + 1100                  # 280 mm of street (E 16th .. E 31st)
+Y0, Y1 = 1745, MAP_PXH                           # park railing down to the board edge
+STRIP_TOP = -0.0525                              # world y of the strip's north edge (just below the cards)
+strip_w, strip_h = (X1 - X0) * PX, (Y1 - Y0) * PX
+strip_c = Vector((((X0 + X1) / 2 - SX0) * PX, STRIP_TOP - strip_h / 2, 0))
+street = cc.flat_piece('Street', strip_w / MM, strip_h / MM, BOARD_T / MM, MAP_PNG, radius_mm=0,
+                       edge_rgba=(0.30, 0.27, 0.22, 1))
+street.data.materials[0] = cc.mat_image('Street_top', MAP_PNG, sat=1.05, rough=0.6,
+                                        crop=(X0 / MAP_PXW, 1 - Y1 / MAP_PXH, X1 / MAP_PXW, 1 - Y0 / MAP_PXH))
+street.location = strip_c
+LANE_Y = STRIP_TOP - (LANE_PY - Y0) * PX
+def street_xy(k): return Vector(((street_px(k) - SX0) * PX, LANE_Y, BOARD_T + 0.05 * MM))
+
+# ------------------------------------------------------------------ camera: angled 3D view, street along the bottom
 def campose(t, elev, azim, dist, aim):
     e, z = rad(elev), rad(azim); T = Vector(aim)
     cam.location = T + Vector((-dist * math.cos(e) * math.sin(z), -dist * math.cos(e) * math.cos(z), dist * math.sin(e)))
     d = (T - cam.location).normalized()
     cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     cam.keyframe_insert('location', frame=F(t)); cam.keyframe_insert('rotation_euler', frame=F(t))
-AIM = Vector((0.0, -0.002, 0.0))
-campose(0.0, 46, -18, 0.275, AIM); campose(DUR, 48, -13, 0.258, AIM + Vector((0.002, 0.002, 0)))
+AIM = Vector((0.0, -0.015, 0.004))
+campose(0.0, 50, -10, 0.338, AIM); campose(DUR, 52, -6, 0.322, AIM + Vector((0.002, 0.001, 0)))
 
-# die on the heist's food square (acorn -> brown die), ticking 5 -> 4 -> 3
+# ------------------------------------------------------------------ die on the heist's food square, ticking 5 -> 4 -> 3
 SLOT = card_pt(HEIST, 0.17, 0.765, DIE_Z)
 die = link('Dice', 'DIE', 'Brown Die', SLOT, name='Fence die')
 spin = -2
-kf(die, 0.0, SLOT, die_euler(5, spin)); 
+kf(die, 0.0, SLOT, die_euler(5, spin))
 TICKS = [(1.9, 4), (3.1, 3)]
 cur = 5
 for tt, v in TICKS:
@@ -88,41 +126,130 @@ for i, (tt, v) in enumerate(TICKS):
     kf(o, tt + 0.42, p0 + Vector((0, 0, 0.006)), scl=1.15); kf(o, tt + 0.55, scl=1.0)
     kf(o, tt + 1.05, p0 + Vector((0, 0, 0.016)), scl=1.0); kf(o, tt + 1.25, p0 + Vector((0, 0, 0.019)), scl=1e-4)
 
+# ------------------------------------------------------------------ Vixcent's score car: E 23rd -> 24th -> 25th
+car = link('Tokens', 'TOKEN', 'Vixcent Car', street_xy(23), name='Vixcent Car')
+PERFRAME.add(car.name)
+smooth = lambda t: t * t * (3 - 2 * t)
+HOP = 0.46
+def car_at(t):
+    k, pitch, lift = 23.0, 0.0, 0.0
+    for i, (tt, _) in enumerate(TICKS):
+        if t >= tt + HOP:
+            k = 24.0 + i
+        elif t > tt:
+            s = (t - tt) / HOP
+            k = 23.0 + i + smooth(s); lift = 4 * 0.007 * s * (1 - s)
+            pitch = -rad(18) * (1 - 2 * s) * 4 * s * (1 - s)      # nose up going up, down coming down
+    p = street_xy(23).lerp(street_xy(24), k - 23.0); p.z += lift
+    return p, pitch
+
+# ------------------------------------------------------------------ two Flame Capos pop out of Vixcent's Fence icon
+ICON = vix_pt(0.795, 0.257, CARD_T)              # centre of the purple Fence Capo icon on her card
+CAP_H = 3.86 * MM                                # height of the 3D cap (Capo <Name> 3D.blend)
+STACK = 3.9 * MM                                 # the upper cap sits right on top of the one below
+HOVER = 0.011                                    # the stack floats this far above the card
+YAW = rad(-14)                                   # art upright to the camera
+TILT = rad(22)                                   # tops tipped toward the camera
+caps = [link('Tokens', 'TOKEN', 'Capo Flame 3D', ICON - Vector((0, 0, 0.02)), name=f'Flame Cap {i + 1}') for i in range(2)]
+for c in caps: PERFRAME.add(c.name)
+G = 0.42                                         # toy gravity, m/s^2: an 8 mm hop lasts ~0.4 s
+SUB = 8
+def b_rise(t, t0):
+    """Cap B (second): shoots up out of the icon to the hover height, small overshoot, settles."""
+    if t <= t0: return -CAP_H - 0.002
+    s = t - t0
+    if s < 0.26:
+        e = 1 - (1 - s / 0.26) ** 3
+        return -CAP_H - 0.002 + (HOVER + 0.0025 + CAP_H + 0.002) * e
+    s -= 0.26
+    return HOVER + 0.0025 * math.exp(-s * 9) * math.cos(s * 18)
+def a_pop(t, t0):
+    """Cap A (first) on its own: pops up past the hover height, falls back, a little bounce, then floats."""
+    if t <= t0: return -CAP_H - 0.002
+    s = t - t0
+    if s < 0.30:
+        e = 1 - (1 - s / 0.30) ** 2.4
+        return -CAP_H - 0.002 + (HOVER + 0.005 + CAP_H + 0.002) * e
+    s -= 0.30
+    return HOVER + 0.005 * math.exp(-s * 7) * math.cos(s * 11)
+T1, T2 = TICKS[0][0] + 0.05, TICKS[1][0] + 0.05
+bob = lambda t: 0.0006 * math.sin(2 * math.pi * max(0.0, t - (T1 + 0.9)) / 1.7)
+traj = []                                        # (zA, spinA, zB, spinB) per frame, relative to the card
+zA, vA, kicked = 0.0, 0.0, False
+dt = 1.0 / FPS / SUB
+for f in range(1, NF + 1):
+    t = (f - 1) / FPS
+    if t <= T2:
+        zA = a_pop(t, T1)
+    else:
+        # cap B arriving from below knocks cap A up; A then falls back and lands on B's top (rims nest)
+        for j in range(SUB):
+            tj = t - (SUB - 1 - j) * dt
+            zb = b_rise(tj, T2)
+            if kicked:
+                vA -= G * dt; zA += vA * dt
+            if zA < zb + STACK:
+                if not kicked:
+                    vb = (b_rise(tj + 1e-3, T2) - zb) / 1e-3
+                    vA = max(vb * 1.35, 0.05); kicked = True
+                elif vA < 0:
+                    vA = -vA * 0.25 if -vA > 0.012 else 0.0
+                zA = zb + STACK
+    zB = b_rise(t, T2)
+    spinA = 2 * math.pi * (1 - (1 - min(1.0, max(0.0, (t - T1) / 0.5))) ** 2)
+    spinA += math.pi * (1 - (1 - min(1.0, max(0.0, (t - T2 - 0.15) / 0.45))) ** 2)
+    spinB = 2 * math.pi * (1 - (1 - min(1.0, max(0.0, (t - T2) / 0.5))) ** 2)
+    traj.append((zA, spinA, zB, spinB))
+for f in range(1, NF + 1):
+    t = (f - 1) / FPS
+    zA, spinA, zB, spinB = traj[f - 1]
+    for c, z, sp, t0 in ((caps[0], zA, spinA, T1), (caps[1], zB, spinB, T2)):
+        lift = max(0.0, min(1.0, (z + CAP_H) / (HOVER + CAP_H)))          # tip toward camera as it rises
+        z_world = ICON.z + z + (bob(t) if t > T1 + 0.9 else 0.0)
+        c.location = (ICON.x, ICON.y, z_world)
+        c.rotation_euler = Euler((TILT * lift, 0, YAW + sp), 'ZXY')
+        c.keyframe_insert('location', frame=f); c.keyframe_insert('rotation_euler', frame=f)
+    p, pitch = car_at(t)
+    car.location = p; car.rotation_euler = (0, pitch, 0)
+    car.keyframe_insert('location', frame=f); car.keyframe_insert('rotation_euler', frame=f)
+
 for ob in bpy.data.objects:
     ad = ob.animation_data
     if ad and ad.action:
-        for fc in ad.action.fcurves:
+        for fc in fcurves_of(ob):
             for k in fc.keyframe_points:
-                k.interpolation = 'BEZIER'; k.handle_left_type = 'AUTO_CLAMPED'; k.handle_right_type = 'AUTO_CLAMPED'
+                if ob.name in PERFRAME:
+                    k.interpolation = 'LINEAR'
+                else:
+                    k.interpolation = 'BEZIER'; k.handle_left_type = 'AUTO_CLAMPED'; k.handle_right_type = 'AUTO_CLAMPED'
             fc.update()
 
 cc.render_settings(1440, 960, A.samples, gpu=True, exposure=-0.5)
 sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 os.makedirs(A.out, exist_ok=True)
 
-# glow anchors for post: Vixcent's Fence icon + value 2, and the die
+# glow anchors for post: Vixcent's Fence icon + value 2, the die, the caps and the car
 from bpy_extras.object_utils import world_to_camera_view
 def P(v):
     q = world_to_camera_view(sc, cam, v); return [round(q.x * 1440, 1), round((1 - q.y) * 960, 1)]
 proj = {}
-for f in range(1, F(DUR) + 1):
+for f in range(1, NF + 1):
     sc.frame_set(f)
-    # Vixcent card rotated 2 deg: corners of the icon+2 box (u 0.74..0.95, v 0.205..0.31)
-    import mathutils
-    M = mathutils.Matrix.Translation(VIX) @ mathutils.Matrix.Rotation(rad(2), 4, 'Z')
-    box = [P(M @ Vector(((u - 0.5) * IMG_W, (0.5 - v) * IMG_H, CARD_T + 0.0002))) for u, v in ((0.74, 0.205), (0.955, 0.205), (0.955, 0.31), (0.74, 0.31))]
-    proj[f - 1] = dict(box=box, die=P(die.matrix_world.translation))
+    box = [P(vix_pt(u, v, CARD_T + 0.0002)) for u, v in ((0.74, 0.205), (0.955, 0.205), (0.955, 0.31), (0.74, 0.31))]
+    proj[f - 1] = dict(box=box, die=P(die.matrix_world.translation),
+                       caps=[P(c.matrix_world.translation + Vector((0, 0, CAP_H / 2))) for c in caps],
+                       car=P(car.matrix_world.translation))
 json.dump(dict(fps=FPS, ticks=[t for t, _ in TICKS], frames=proj), open(os.path.join(A.out, 'fence_proj.json'), 'w'))
 
 if A.stills:
-    sc.render.resolution_percentage = 50; sc.cycles.samples = 12
-    for s_ in (0.2, 2.1, 2.5, 3.7, 6.0):
-        sc.frame_set(F(s_)); sc.render.filepath = os.path.join(A.out, f'check_fence_{s_:05.2f}.png')
+    sc.render.resolution_percentage = A.still_pct; sc.cycles.samples = A.still_samples
+    for s_ in (A.only_still or (0.2, 2.15, 2.45, 3.25, 3.45, 3.8, 6.0)):
+        sc.frame_set(F(s_)); sc.render.filepath = os.path.join(A.out, f'check3_fence_{s_:05.2f}.png')
         bpy.ops.render.render(write_still=True); print('fence: still', s_, flush=True)
     sc.render.resolution_percentage = 100; sc.cycles.samples = A.samples
 if A.render:
-    fd = os.path.join(A.out, 'frames2'); os.makedirs(fd, exist_ok=True)
-    for f in range(1, F(DUR) + 1):
+    fd = os.path.join(A.out, A.frames); os.makedirs(fd, exist_ok=True)
+    for f in range(1, NF + 1):
         p = os.path.join(fd, f'f_{f - 1:04d}.png')
         if os.path.exists(p): continue
         sc.frame_set(f); sc.render.filepath = p
