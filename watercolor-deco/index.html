@@ -288,7 +288,10 @@
   .suspect__arch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 5px rgba(14,22,42,.9), inset 0 0 0 6px var(--gold); pointer-events: none; }
   .suspect__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
   .suspect__no { display: block; text-align: center; color: var(--gold); margin-bottom: 6px; }
-  .suspect__head { padding-top: 20px; }
+  .suspect__head { padding-top: 20px; position: relative; padding-right: 74px !important; }
+  .suspect .suspect__head h3, .suspect .suspect__head .suspect__sp, .suspect .suspect__head .suspect__no { text-align: left; }
+  .suspect .suspect__head h3 { font-size: clamp(24px, 2.3vw, 29px); white-space: nowrap; }
+  .suspect__meeple { position: absolute; right: 0; top: -26px; height: 112px; width: auto; max-width: 86px; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); pointer-events: none; z-index: 2; }
   .suspect h3 { font: 400 30px/1.05 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .5px currentColor; text-align: center; }
   .suspect__sp { text-align: center; font-style: italic; color: var(--cream-soft); font-size: 16px; margin-top: 4px; }
   .mo { margin: 18px 0 16px; padding: 14px 0; border-top: 1px solid rgba(214,168,104,.5); border-bottom: 1px solid rgba(214,168,104,.5); }
@@ -392,6 +395,8 @@
   .ranger__txt { position: relative; z-index: 1; }
   .ranger__txt { padding: 28px clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; }
   .ranger__txt .label { color: var(--gold-hi); }
+  .ranger__head { display: flex; align-items: flex-end; gap: 14px; }
+  .ranger__meeple { height: 104px; width: auto; flex-shrink: 0; margin: -28px 0 -4px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
   .ranger__txt h3 { font: 400 clamp(30px, 3.4vw, 40px)/1.05 var(--f-display); color: var(--cream); -webkit-text-stroke: .6px currentColor; margin: 8px 0 10px; }
   .ranger__txt p { color: #f2dccb; font-size: 17px; max-width: 56ch; }
   .ranger__sub { font-style: italic; color: var(--gold-hi) !important; font-size: 19px !important; margin-bottom: 10px; }
@@ -661,7 +666,7 @@
     <div class="ranger">
       <div class="ranger__pic"><img src="assets/ranger-figure.png" alt="The Bark Ranger, a park-ranger dog holding up a paw to say stop" loading="lazy" /></div>
       <div class="ranger__txt">
-        <h3>Beware the Bark Ranger</h3>
+        <div class="ranger__head"><h3>Beware the Bark Ranger</h3><img class="ranger__meeple" src="assets/meeple-bark.png" alt="Bark Ranger meeple" loading="lazy" /></div>
         <p class="ranger__sub">The Law has a Wet Nose.</p>
         <p>He is always out on pawtrol. Get Caught with dirty paws and he'll collar you: slip him a Capo, or you're off to Jail. And whoever's in last place can send him sniffing after a rival. Some say he's incorruptible, others say he has a price.</p>
       </div>
@@ -752,19 +757,19 @@
   var CRITTERS = [
     { no: 'No. 01', name: 'Owl Capone', species: 'Great Horned Owl · The Don', ability: 'Eyes Everywhere',
       text: 'At the start of your Day, you may look at the top card of the crime deck or a random card in an opponent’s hand. You may swap it with a card in your hand.',
-      food: 'acorn', rap: 'Tax evasion. Smuggling pellets. Out-of-towner.', img: 'assets/suspect-owl.jpg' },
+      food: 'acorn', rap: 'Tax evasion. Smuggling pellets. Out-of-towner.', img: 'assets/suspect-owl.jpg', meeple: 'assets/meeple-owl.png' },
     { no: 'No. 02', name: 'Tommy Lucheese', species: 'Pack Rat · The Squealer', ability: 'Trash Cache',
       text: 'At the start of your Day, you may take 1 random die from the trash, roll it, and add it to your cache.',
-      food: 'blueberry', rap: 'Cheese theft. Squealing. Excessive whiskering.', img: 'assets/suspect-tommy.jpg' },
+      food: 'blueberry', rap: 'Cheese theft. Squealing. Excessive whiskering.', img: 'assets/suspect-tommy.jpg', meeple: 'assets/meeple-tommy.png' },
     { no: 'No. 03', name: 'Tony Shellprano', species: 'Snapping Turtle · Mob Muscle', ability: 'Shell Game',
       text: 'At the start of your Day, you may swap any die in play with another die of its color.',
-      food: 'beetle', rap: 'Extortion. Shell-game fraud. Loitering on lily pads.', img: 'assets/suspect-tony.jpg' },
+      food: 'beetle', rap: 'Extortion. Shell-game fraud. Loitering on lily pads.', img: 'assets/suspect-tony.jpg', meeple: 'assets/meeple-tony.png' },
     { no: 'No. 04', name: 'Vixcent Mangano', species: 'Red Fox · The Fixer', ability: 'Fox and the Pound',
       text: 'At the start of your Day, you may reduce any die in play by up to 3, then raise any other die by that amount.',
-      food: 'egg', rap: 'Art theft. Identity theft. Theft theft.', img: 'assets/suspect-vixcent.jpg' },
+      food: 'egg', rap: 'Art theft. Identity theft. Theft theft.', img: 'assets/suspect-vixcent.jpg', meeple: 'assets/meeple-vixcent.png' },
     { no: 'No. 05', name: 'Lucy Guciano', species: 'Flapper Goose · Lady Luck', ability: 'Distracting Honk',
       text: 'At the start of your Day, you may reveal a card from your hand to gain 1 Capo of its type until your next Day.',
-      food: 'dandelion', rap: 'Honking with intent. Loan-feathering. Allegedly armed.', img: 'assets/suspect-lucy.jpg' }
+      food: 'dandelion', rap: 'Honking with intent. Loan-feathering. Allegedly armed.', img: 'assets/suspect-lucy.jpg', meeple: 'assets/meeple-lucy.png' }
   ];
 
   var CRIMES = [
@@ -813,7 +818,7 @@
     var f = FOOD[c.food];
     return '<article class="suspect frame">' +
       '<div class="suspect__arch"><img src="' + c.img + '" alt="' + esc(c.name) + ', ' + esc(c.species.split(' · ')[0]) + '" loading="lazy" /></div>' +
-      '<div class="suspect__head"><span class="suspect__no label">' + c.no + '</span><h3>' + esc(c.name) + '</h3><p class="suspect__sp">' + esc(c.species) + '</p></div>' +
+      '<div class="suspect__head"><img class="suspect__meeple" src="' + c.meeple + '" alt="' + esc(c.name) + ' meeple" loading="lazy" /><span class="suspect__no label">' + c.no + '</span><h3>' + esc(c.name) + '</h3><p class="suspect__sp">' + esc(c.species) + '</p></div>' +
       '<div class="mo"><p class="label">' + esc(c.ability) + '</p><p>' + esc(c.text) + '</p></div>' +
       '<div class="prefers"><img src="' + f.icon + '" alt="" loading="lazy" /><img class="die" src="' + f.die + '" alt="' + f.name + ' die" loading="lazy" /><div><span class="label">Favorite Food</span><b>' + f.name + '</b></div></div>' +
       '<p class="rap"><b>Alleged charges</b>' + esc(c.rap) + '</p></article>';
