@@ -391,7 +391,7 @@
   .spread { margin-bottom: clamp(48px, 7vw, 80px); }
   .spread img { width: 100%; height: auto; }
   .manifest { list-style: none; padding: 0; }
-  .manifest li { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(138,93,44,.35); }
+  .manifest li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(138,93,44,.35); }
   .manifest .q { font: 400 30px/1 var(--f-display); color: var(--gold-deep); -webkit-text-stroke: .5px currentColor; font-variant-numeric: lining-nums; }
   .manifest .i { font-size: 17px; line-height: 1.35; color: var(--ink); }
   .manifest .t { color: var(--gold-deep); font-size: 12px; text-align: right; }
@@ -794,16 +794,16 @@
   ];
 
   var BOX = [
-    ['1', 'Central Park game board + Conservatory Garden board', ''],
-    ['1', 'Day/Night token, trash bag & rulebook', ''],
-    ['5', 'Player boards, player cards & player aid cards', 'one set per critter'],
-    ['5', 'Antique getaway cars', 'score markers'],
-    ['6', 'Meeples — 5 critters + the Bark Ranger', ''],
-    ['20', 'Capo bottlecaps', '4 modifiers'],
-    ['45', 'Material tokens', '5 types'],
-    ['45', 'Burrow discs', '9 per player'],
-    ['60', 'Food dice', '5 flavors'],
-    ['60', 'Crime Cards', 'racket · recipe · heist · recruit']
+    ['1', 'Central Park game board + Conservatory Garden board'],
+    ['1', 'Day/Night token, trash bag & rulebook'],
+    ['5', 'Player boards, player cards & player aid cards'],
+    ['5', 'Antique getaway cars'],
+    ['6', 'Meeples — 5 critters + the Bark Ranger'],
+    ['20', 'Capo bottlecaps'],
+    ['45', 'Material tokens'],
+    ['45', 'Burrow discs'],
+    ['60', 'Food dice'],
+    ['60', 'Crime Cards']
   ];
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -842,7 +842,7 @@
   }).join('');
 
   $('cc-manifest').innerHTML = BOX.map(function (b) {
-    return '<li><span class="q">×' + b[0] + '</span><span class="i">' + esc(b[1]) + '</span>' + (b[2] ? '<span class="label t">' + esc(b[2]) + '</span>' : '<span></span>') + '</li>';
+    return '<li><span class="q">×' + b[0] + '</span><span class="i">' + esc(b[1]) + '</span></li>';
   }).join('');
 
   /* ------------------------------ signup ------------------------------ */
