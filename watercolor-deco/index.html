@@ -398,6 +398,7 @@
   .zoom { overflow: hidden; }
   .zoom img { display: block; transition: transform 3s cubic-bezier(.2,.6,.2,1); transform-origin: 50% 50%; }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) { .frame:hover > .zoom img, .zoom:hover img { transform: scale(1.08); } }
+  #cc-phases h3 { text-wrap: balance; }
   .stash-photo { margin-top: 36px; }
   .stash-photo img { width: 100%; height: auto; }
 
@@ -788,7 +789,7 @@
         { name: 'Explore', line: 'casé the joint.', cap: CAPO.explore, desc: 'Move your critter up to your Explore in steps across the park. Where you stop, collect a material, a Capo or a fresh crime card.' },
         { name: 'Harvest', line: 'a good day to gather.', cap: CAPO.harvest, desc: 'Pick up food dice along your path, up to your Harvest, then store them on your crime cards to power their abilities.' }
       ] },
-    { id: 'night', name: 'Night', icon: 'assets/icon-night.png', pun: 'crime sleeps late.',
+    { id: 'night', name: 'Night', title: 'Night Time is Crime Time', icon: 'assets/icon-night.png', pun: 'crime sleeps late.',
       intro: 'Everyone strikes at once. Pick a crime in secret, flip on “crime time!”, and roll. Beat the cost and your crew moves in at the scene. Come up short and you’re Caught.',
       steps: [
         { name: 'Case', line: 'every job starts with a plan.', cap: CAPO['case'], desc: 'Once everyone has passed, draw crime cards equal to your Case to line up tomorrow night’s jobs.' },
@@ -838,7 +839,7 @@
 
   $('cc-phases').innerHTML = PHASES.map(function (p) {
     return '<div class="phase"><div class="phase__band phase__band--' + p.id + '"><img src="' + p.icon + '" alt="" />' +
-      '<div><h3>' + p.name + ' Phase</h3><p>' + esc(p.intro) + '</p></div><span class="phase__pun">“' + esc(p.pun) + '”</span></div>' +
+      '<div><h3>' + esc(p.title || p.name + ' Phase') + '</h3><p>' + esc(p.intro) + '</p></div><span class="phase__pun">“' + esc(p.pun) + '”</span></div>' +
       '<div class="steps">' + p.steps.map(function (s) {
         return '<div class="step"><img src="' + s.cap + '" alt="" loading="lazy" /><div><h4>' + s.name + '</h4><p class="line">“' + esc(s.line) + '”</p><p>' + esc(s.desc) + '</p></div></div>';
       }).join('') + '</div></div>';
