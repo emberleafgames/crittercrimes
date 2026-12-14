@@ -864,8 +864,8 @@
       '<div><h3>' + esc(p.title || p.name + ' Phase') + '</h3><p>' + esc(p.intro) + '</p></div><span class="phase__pun">“' + esc(p.pun) + '”</span></div>' +
       '<div class="steps">' + p.steps.map(function (s) {
         if (s.media) return '<div class="step step--media"><div class="step__screen"><div class="step__media frame frame--fill"><video src="' + s.media + '" poster="' + s.poster + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(s.name) + ' in action"></video></div><img class="step__badge" src="' + s.cap + '" alt="" loading="lazy" /></div>' +
-          '<div><h4>' + s.name + '</h4><p class="line">“' + esc(s.line) + '”</p><p>' + esc(s.desc) + '</p></div></div>';
-        return '<div class="step"><img src="' + s.cap + '" alt="" loading="lazy" /><div><h4>' + s.name + '</h4><p class="line">“' + esc(s.line) + '”</p><p>' + esc(s.desc) + '</p></div></div>';
+          '<div><h4>' + s.name + '</h4><p>' + esc(s.desc) + '</p></div></div>';
+        return '<div class="step"><img src="' + s.cap + '" alt="" loading="lazy" /><div><h4>' + s.name + '</h4><p>' + esc(s.desc) + '</p></div></div>';
       }).join('') + '</div></div>';
   }).join('');
 
