@@ -242,15 +242,18 @@
   .pitch .rule { max-width: 320px; margin: 34px auto 0; }
 
   /* =============================== SUSPECTS =============================== */
-  .suspects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; }
-  .suspect { grid-column: span 2; display: flex; flex-direction: column; background: rgba(14, 22, 42, .9); color: var(--cream); }
+  .suspects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 28px; }
+  /* each card spans 5 shared rows (subgrid), so name, ability, prefers and charges line up across a row of cards */
+  .suspect { grid-column: span 2; grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 28px; background: rgba(14, 22, 42, .9); color: var(--cream); }
+  .suspect > :not(.suspect__arch) { padding-left: 10px; padding-right: 10px; }
   .suspect:nth-child(4) { grid-column: 2 / span 2; }
   .suspect:nth-child(5) { grid-column: 4 / span 2; }
   .suspect.frame { border-width: 18px; border-image-width: 18px; border-image-source: var(--frame-gold); }
-  .suspect__arch { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0 / 46% 46% 0 0; overflow: hidden; background: #fbf4e6; box-shadow: inset 0 0 0 1.5px var(--gold); }
-  .suspect__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  .suspect__no { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; background: var(--night); color: var(--gold-hi); border: 1px solid var(--gold); padding: 6px 12px 4px; white-space: nowrap; }
-  .suspect__body { padding: 20px 10px 8px; display: flex; flex-direction: column; flex: 1; }
+  .suspect__arch { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0 / 46% 46% 0 0; overflow: hidden; background: #e9d9b8; }
+  .suspect__arch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 5px rgba(14,22,42,.9), inset 0 0 0 6px var(--gold); pointer-events: none; }
+  .suspect__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .suspect__no { display: block; text-align: center; color: var(--gold); margin-bottom: 6px; }
+  .suspect__head { padding-top: 20px; }
   .suspect h3 { font: 400 30px/1.05 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .5px currentColor; text-align: center; }
   .suspect__sp { text-align: center; font-style: italic; color: var(--cream-soft); font-size: 16px; margin-top: 4px; }
   .mo { margin: 18px 0 16px; padding: 14px 0; border-top: 1px solid rgba(214,168,104,.5); border-bottom: 1px solid rgba(214,168,104,.5); }
@@ -260,7 +263,7 @@
   .prefers img { width: 56px; height: 56px; flex-shrink: 0; }
   .prefers .label { color: var(--cream-soft); font-size: 12px; }
   .prefers b { display: block; font: 600 18px/1.2 var(--f-body); color: var(--cream); }
-  .rap { margin-top: auto; padding-top: 14px; font-size: 15.5px; color: var(--cream-soft); line-height: 1.5; }
+  .rap { padding-top: 14px; padding-bottom: 8px; font-size: 15.5px; color: var(--cream-soft); line-height: 1.5; }
   .rap b { color: var(--gold); font: 600 13px/1 var(--f-label); letter-spacing: .14em; text-transform: uppercase; margin-right: 6px; }
 
   /* ================================ MEEPLES ================================ */
@@ -685,19 +688,19 @@
   var CRITTERS = [
     { no: 'No. 01', name: 'Owl Capone', species: 'Great Horned Owl · The Don', ability: 'Eyes Everywhere',
       text: 'At the start of your Day, you may look at the top card of the crime deck or a random card in an opponent’s hand. You may swap it with a card in your hand.',
-      food: 'acorn', rap: 'Tax evasion. Smuggling pellets. Out-of-towner.', img: 'assets/owl-capone-v2.jpg' },
+      food: 'acorn', rap: 'Tax evasion. Smuggling pellets. Out-of-towner.', img: 'assets/suspect-owl.jpg' },
     { no: 'No. 02', name: 'Tommy Lucheese', species: 'Pack Rat · The Squealer', ability: 'Trash Cache',
       text: 'At the start of your Day, you may take 1 random die from the trash, roll it, and add it to your cache.',
-      food: 'blueberry', rap: 'Cheese theft × 47. Squealing. Excessive whiskering.', img: 'assets/tommy-lucheese-v2.jpg' },
+      food: 'blueberry', rap: 'Cheese theft × 47. Squealing. Excessive whiskering.', img: 'assets/suspect-tommy.jpg' },
     { no: 'No. 03', name: 'Tony Shellprano', species: 'Snapping Turtle · Mob Muscle', ability: 'Shell Game',
       text: 'At the start of your Day, you may swap any die in play with another die of its color.',
-      food: 'beetle', rap: 'Extortion. Shell-game fraud. Loitering on lily pads.', img: 'assets/tony-shellprano-v2.jpg' },
+      food: 'beetle', rap: 'Extortion. Shell-game fraud. Loitering on lily pads.', img: 'assets/suspect-tony.jpg' },
     { no: 'No. 04', name: 'Vixcent Mangano', species: 'Red Fox · The Fixer', ability: 'Fox and the Pound',
       text: 'At the start of your Day, you may reduce any die in play by up to 3, then raise any other die by that amount.',
-      food: 'egg', rap: 'Art theft. Identity theft. Theft theft.', img: 'assets/vixcent-mangano-v2.jpg' },
+      food: 'egg', rap: 'Art theft. Identity theft. Theft theft.', img: 'assets/suspect-vixcent.jpg' },
     { no: 'No. 05', name: 'Lucy Guciano', species: 'Flapper Goose · Lady Luck', ability: 'Distracting Honk',
       text: 'At the start of your Day, you may reveal a card from your hand to gain 1 Capo of its type until your next Day.',
-      food: 'dandelion', rap: 'Honking with intent. Loan-feathering. Allegedly armed.', img: 'assets/lucy-guciano-v2.jpg' }
+      food: 'dandelion', rap: 'Honking with intent. Loan-feathering. Allegedly armed.', img: 'assets/suspect-lucy.jpg' }
   ];
 
   var CRIMES = [
@@ -745,11 +748,11 @@
   $('cc-suspects').innerHTML = CRITTERS.map(function (c) {
     var f = FOOD[c.food];
     return '<article class="suspect frame">' +
-      '<div class="suspect__arch"><img src="' + c.img + '" alt="' + esc(c.name) + '" loading="lazy" /><span class="suspect__no label">' + c.no + '</span></div>' +
-      '<div class="suspect__body"><h3>' + esc(c.name) + '</h3><p class="suspect__sp">' + esc(c.species) + '</p>' +
+      '<div class="suspect__arch"><img src="' + c.img + '" alt="' + esc(c.name) + ', ' + esc(c.species.split(' · ')[0]) + '" loading="lazy" /></div>' +
+      '<div class="suspect__head"><span class="suspect__no label">' + c.no + '</span><h3>' + esc(c.name) + '</h3><p class="suspect__sp">' + esc(c.species) + '</p></div>' +
       '<div class="mo"><p class="label">' + esc(c.ability) + '</p><p>' + esc(c.text) + '</p></div>' +
       '<div class="prefers"><img src="' + f.icon + '" alt="" loading="lazy" /><div><span class="label">Prefers</span><b>' + f.name + '</b></div></div>' +
-      '<p class="rap"><b>Rap</b>' + esc(c.rap) + '</p></div></article>';
+      '<p class="rap"><b>Alleged charges</b>' + esc(c.rap) + '</p></article>';
   }).join('');
 
   $('cc-crimes').innerHTML = CRIMES.map(function (a) {
