@@ -185,14 +185,31 @@
   }
   .hero__glow { position: absolute; inset: 6% 4%; background: radial-gradient(closest-side, rgba(229,138,58,.32), transparent 75%); filter: blur(8px); pointer-events: none; }
   @keyframes cc-spin { to { rotate: 360deg; } }
+  /* the box is a real 3D box: cover on the front, her side art on the spine and lid; it still tilts toward the pointer */
   .hero__box {
-    position: relative; margin: 0 auto; width: min(100%, 470px);
-    transform: perspective(1200px) rotateY(var(--ry, -9deg)) rotateX(var(--rx, 3deg));
-    transition: transform .6s cubic-bezier(.2,.8,.2,1);
-    box-shadow: 26px 34px 60px rgba(0,0,0,.55), 6px 8px 16px rgba(0,0,0,.35);
+    --d: 32.5cqw;              /* box depth: 975 / 3000 of the width */
+    position: relative; margin: 0 auto; width: min(100%, 440px); aspect-ratio: 3000 / 3900;
+    container-type: inline-size; transform-style: preserve-3d;
+    transform: perspective(1600px) rotateY(var(--ry, -26deg)) rotateX(var(--rx, -7deg));
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
   }
-  .hero__box > img:first-child { width: 100%; height: auto; }
-  .hero__badge { position: absolute; height: auto; top: -6%; right: -10%; width: clamp(110px, 13vw, 158px); rotate: 9deg; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
+  .box3d__face { position: absolute; display: block; backface-visibility: hidden; background: #0c1220; }
+  .box3d__face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .box3d__front { inset: 0; transform: translateZ(calc(var(--d) / 2)); }
+  .box3d__back  { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+  .box3d__right, .box3d__left { top: 0; height: 100%; width: var(--d); left: calc(50% - var(--d) / 2); }
+  .box3d__right { transform: rotateY(90deg) translateZ(50cqw); }
+  .box3d__left  { transform: rotateY(-90deg) translateZ(50cqw); }
+  .box3d__top, .box3d__bottom { left: 0; width: 100%; height: var(--d); top: calc(50% - var(--d) / 2); }
+  .box3d__top    { transform: rotateX(90deg) translateZ(65cqw); }
+  .box3d__bottom { transform: rotateX(-90deg) translateZ(65cqw); }
+  /* light from the front-left: sides and lid sit a little in shadow */
+  .box3d__right::after, .box3d__left::after, .box3d__top::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .box3d__right::after { background: linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,.42)); }
+  .box3d__left::after  { background: rgba(0,0,0,.25); }
+  .box3d__top::after   { background: rgba(255,240,210,.08); }
+  .box3d__front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, rgba(255,255,255,.10), transparent 40%, rgba(0,0,0,.12)); }
+  .hero__badge { position: absolute; height: auto; top: -6%; right: -10%; transform: translateZ(calc(var(--d) / 2 + 24px)); width: clamp(110px, 13vw, 158px); rotate: 9deg; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
 
   /* entrance: one authored moment, content visible by default */
   @media (prefers-reduced-motion: no-preference) {
@@ -202,6 +219,13 @@
   }
   @media (prefers-reduced-motion: reduce) { .hero__rays { animation: none; } .hero__box { transition: none; } }
   @keyframes cc-rise { from { opacity: 0; translate: 0 18px; } }
+  @property --ry { syntax: '<angle>'; inherits: false; initial-value: -26deg; }
+  @property --rx { syntax: '<angle>'; inherits: false; initial-value: -7deg; }
+  @keyframes cc-sway { 0% { --ry: -36deg; --rx: -5deg; } 100% { --ry: -18deg; --rx: -9deg; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__box { animation: cc-sway 6s ease-in-out infinite alternate; }
+    .hero__box.is-tilting { animation: none; }
+  }
   @keyframes cc-box { from { opacity: 0; translate: 0 30px; filter: blur(6px); } }
 
   /* ============================ EXPLORE TILE ============================ */
@@ -421,7 +445,7 @@
     .hero__grid { grid-template-columns: 1fr; grid-template-areas: "brand" "box" "copy"; }
     .hero h1 img { margin: 0 auto; }
     .hero__brand { text-align: center; }
-    .hero__box { width: min(78%, 400px); }
+    .hero__box { width: min(70%, 360px); }
     .hero__badge { right: -6%; }
     .split, .split--rev { grid-template-columns: 1fr; }
     .split--rev > :first-child { order: 0; }
@@ -478,7 +502,12 @@
       <div class="hero__rays" aria-hidden="true"></div>
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__box" id="cc-box">
-        <img src="assets/box-cover.jpg" width="940" height="1222" alt="The Critter Crimes box cover: Lucy Guciano dashes across the Bow Bridge with a stolen gem while two rats row off with a painting below" />
+        <div class="box3d__face box3d__front"><img src="assets/box-cover.jpg" width="940" height="1222" alt="The Critter Crimes box cover: Lucy Guciano dashes across the Bow Bridge with a stolen gem while two rats row off with a painting below" /></div>
+        <div class="box3d__face box3d__right" aria-hidden="true"><img src="assets/box-side-right.jpg" alt="" /></div>
+        <div class="box3d__face box3d__left" aria-hidden="true"><img src="assets/box-side-left.jpg" alt="" /></div>
+        <div class="box3d__face box3d__top" aria-hidden="true"><img src="assets/box-side-top.jpg" alt="" /></div>
+        <div class="box3d__face box3d__bottom" aria-hidden="true"></div>
+        <div class="box3d__face box3d__back" aria-hidden="true"></div>
         <img class="hero__badge" src="assets/badge-figgie.png" alt="Boston FIG 2026 Figgie Winner, Hobby" />
       </div>
     </div>
@@ -870,13 +899,14 @@
   var box = $('cc-box');
   if (box && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
     var wrap = box.parentNode;
+    wrap.addEventListener('pointerenter', function () { box.classList.add('is-tilting'); });
     wrap.addEventListener('pointermove', function (e) {
       var r = wrap.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      box.style.setProperty('--ry', (x * 14 - 4).toFixed(2) + 'deg');
-      box.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+      box.style.setProperty('--ry', (x * 30 - 22).toFixed(2) + 'deg');
+      box.style.setProperty('--rx', (-7 - y * 12).toFixed(2) + 'deg');
     });
-    wrap.addEventListener('pointerleave', function () { box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); });
+    wrap.addEventListener('pointerleave', function () { box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); box.classList.remove('is-tilting'); });
   }
 })();
 
