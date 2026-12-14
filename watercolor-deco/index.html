@@ -9,7 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@500;600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Mrs+Saint+Delafield&family=Josefin+Sans:wght@500;600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
 <style>
   /* ==========================================================================
@@ -268,7 +268,10 @@
   .pitch__quote { font: 400 clamp(32px, 4.2vw, 50px)/1.18 var(--f-display); color: var(--cream); -webkit-text-stroke: .6px currentColor; max-width: 20ch; text-wrap: balance; }
   .pitch__quote em { font-style: normal; color: var(--gold-hi); }
   .pitch__body { margin: 26px 0 0; max-width: 58ch; color: var(--cream-soft); text-wrap: pretty; }
-  .pitch__sign { margin-top: 22px; font-style: italic; color: var(--gold); font-size: 17px; }
+  .pitch__sign { margin-top: 18px; color: var(--gold); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 16px; }
+  .sig { position: relative; display: inline-block; font: 400 clamp(46px, 5vw, 62px)/1 'Mrs Saint Delafield', cursive; color: var(--gold-hi); transform: rotate(-4deg); padding: 0 6px 10px 0; }
+  .sig__swash { position: absolute; left: 4%; bottom: -2px; width: 96%; height: 18px; color: var(--gold); }
+  .sig-note { font-style: italic; font-size: 16px; padding-bottom: 10px; }
   .pitch .rule { max-width: 320px; margin: 34px auto 0; }
 
   /* =============================== SUSPECTS =============================== */
@@ -458,7 +461,7 @@
     .phase__band { flex-wrap: wrap; }
     .phase__pun { margin-left: 100px; }
     .ranger { grid-template-columns: 1fr; margin-top: 110px; }
-    .pitch { grid-template-columns: 1fr; text-align: center; } .pitch__owl { width: min(55%, 220px); margin: 0 auto; } .pitch .fan { margin: 0 auto 22px !important; } .pitch__quote, .pitch__body { margin-left: auto; margin-right: auto; }
+    .pitch { grid-template-columns: 1fr; text-align: center; } .pitch__owl { width: min(55%, 220px); margin: 0 auto; } .pitch .fan { margin: 0 auto 22px !important; } .pitch__quote, .pitch__body { margin-left: auto; margin-right: auto; } .pitch__sign { justify-content: center; }
     .ranger__pic { min-height: 230px; }
     .ranger__pic img { height: 310px; }
     .ranger__pic { padding: 16px 16px 0; }
@@ -589,7 +592,7 @@
     <svg class="fan" style="margin:0 0 22px" aria-hidden="true"><use href="#fan"/></svg>
     <p class="pitch__quote">Some games are a walk in the park, but in this one, <em>you'll steal it.</em></p>
     <p class="pitch__body">Cute critters hit hard times.<br>In this asymmetric dice and worker-placement game for 1–5 players, you'll run a critter syndicate and fight for control of 1930s Central Park — New York City's up-and-coming 6th Burrow. By Day, walk the park harvesting food dice and materials. By Night, everyone pulls their crimes at once, and every successful job lets you build a burrow at the Scene of your Crime. Don't pull too far ahead though, as the underdog in last gets to tip off your location to the Bark Ranger.</p>
-    <p class="pitch__sign">Signed, O. Capone — though he denies everything.</p>
+    <p class="pitch__sign"><span class="sig" aria-label="O. Capone">O. Capone<svg class="sig__swash" viewBox="0 0 220 24" aria-hidden="true"><path d="M4 16 C 50 6, 110 4, 160 10 S 214 20, 216 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="sig-note">— though he denies everything.</span></p>
     </div>
   </div>
 </section>
