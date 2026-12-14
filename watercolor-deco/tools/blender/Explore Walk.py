@@ -15,6 +15,9 @@ import argparse
 ap = argparse.ArgumentParser(); ap.add_argument('--root', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--stills', action='store_true'); ap.add_argument('--render', action='store_true')
 ap.add_argument('--samples', type=int, default=24)
+ap.add_argument('--only', default='')          # e.g. explore
+ap.add_argument('--frames', default='frames3')  # output folder name
+ap.add_argument('--reuse', default='')          # copy frames before the token rises from this folder
 W = ap.parse_args(argv)
 R = W.root
 HTP = os.path.join(R, 'Assemblies', 'How To Play')
@@ -96,7 +99,10 @@ print('walk: steps', n, 'path mm', round(tot / MM, 1), 'arrive', round(TARRIVE -
 tok = piece('Tokens', 'TOKEN', 'Bark 3', (EH.x, EH.y, MAP_T), (0, 0, 0), hidden=False, name='Walk Bark', thick=TOK_T).ob
 for fc in fcurves_of(tok):
     fc.keyframe_points.clear()
-C = Vector((EH.x - 15 * MM, EH.y + 2 * MM, MAP_T))       # left of Lucy so she stays in view
+# v4 (Brian): it comes up out of the printed Bark symbol beside the EAST HILL label (map px 6408, 1540;
+# East Hill circle is 6291, 1660), not out of nowhere
+PXM = g['PXM']
+C = Vector((EH.x + (6408 - 6291) * PXM, EH.y + (1660 - 1540) * PXM, MAP_T))
 tok.rotation_mode = 'YXZ'      # flip to the art side first (Y), then tilt to the camera (X)
 TE = TARRIVE + 0.25
 key(tok, T0 - 0.5, C + Vector((0, 0, -6 * MM)), (0, math.pi, 0))
@@ -200,12 +206,17 @@ if W.stills:
             bpy.ops.render.render(write_still=True); print('walk: still', v, s_, flush=True)
     sc.render.resolution_percentage = 100; sc.cycles.samples = W.samples
 if W.render:
+    import shutil
     for v in ('explore', 'harvest'):
+        if W.only and v != W.only: continue
         variant(v)
-        fd = os.path.join(W.out, v, 'frames3'); os.makedirs(fd, exist_ok=True)
+        fd = os.path.join(W.out, v, W.frames); os.makedirs(fd, exist_ok=True)
         for f in range(F(T0), F(T0 + DUR) + 1):
             p = os.path.join(fd, f'f_{f - F(T0):04d}.png')
             if os.path.exists(p): continue
+            src = os.path.join(W.out, v, W.reuse, f'f_{f - F(T0):04d}.png') if W.reuse else ''
+            if src and v == 'explore' and f < F(TE) and os.path.exists(src):   # token still under the board: frame unchanged
+                shutil.copyfile(src, p); continue
             sc.frame_set(f); sc.render.filepath = p
             bpy.ops.render.render(write_still=True); print('walk: frame', v, f - F(T0), flush=True)
     print('walk: done', flush=True)
