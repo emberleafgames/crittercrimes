@@ -395,6 +395,9 @@
   .manifest .q { font: 400 30px/1 var(--f-display); color: var(--gold-deep); -webkit-text-stroke: .5px currentColor; font-variant-numeric: lining-nums; }
   .manifest .i { font-size: 17px; line-height: 1.35; color: var(--ink); }
   .manifest .t { color: var(--gold-deep); font-size: 12px; text-align: right; }
+  .zoom { overflow: hidden; }
+  .zoom img { display: block; transition: transform 3s cubic-bezier(.2,.6,.2,1); transform-origin: 50% 50%; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .frame:hover > .zoom img, .zoom:hover img { transform: scale(1.08); } }
   .stash-photo { margin-top: 36px; }
   .stash-photo img { width: 100%; height: auto; }
 
@@ -673,8 +676,8 @@
 <section class="wc wc--sky bleed">
   <div class="wrap">
     <div class="spread frame frame--fill">
-      <img src="assets/component-spread-v3.jpg" loading="lazy"
-        alt="Every Critter Crimes component laid out in front of the game box: the Central Park board, Conservatory Garden board, crime cards, character cards, player boards, burrow discs, getaway cars, material tiles, food dice, Capo bottlecaps, the Day/Night token, meeples and the trash bag" />
+      <div class="zoom"><img src="assets/component-spread-v3.jpg" loading="lazy"
+        alt="Every Critter Crimes component laid out in front of the game box: the Central Park board, Conservatory Garden board, crime cards, character cards, player boards, burrow discs, getaway cars, material tiles, food dice, Capo bottlecaps, the Day/Night token, meeples and the trash bag" /></div>
     </div>
     <div class="split manifest-grid" style="grid-template-columns:.9fr 1.1fr;align-items:start">
       <div>
@@ -683,7 +686,7 @@
           <h2 class="h2--one">What's in <em>the Stash.</em></h2>
           <p class="lede">Everything the Precinct confiscated — and the publisher repackaged as components. Each box is the result of a successful raid. These are the game components.</p>
         </div>
-        <div class="stash-photo frame frame--fill"><img src="assets/hero-pieces.jpg" loading="lazy" alt="The Critter Crimes box standing upright with the five gang meeples, the crime deck, Capo bottlecaps and food dice in front of it" /></div>
+        <div class="stash-photo frame frame--fill"><div class="zoom"><img src="assets/hero-pieces.jpg" loading="lazy" alt="The Critter Crimes box standing upright with the five gang meeples, the crime deck, Capo bottlecaps and food dice in front of it" /></div></div>
       </div>
       <ul class="manifest" id="cc-manifest"></ul>
     </div>
