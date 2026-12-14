@@ -236,11 +236,14 @@
   @media (prefers-reduced-motion: reduce) { .cc-map-track { animation-duration: 240s; } }
 
   /* ================================ PITCH ================================ */
-  .pitch { text-align: center; }
-  .pitch__quote { font: 400 clamp(32px, 4.4vw, 52px)/1.18 var(--f-display); color: var(--cream); -webkit-text-stroke: .6px currentColor; max-width: 20ch; margin: 0 auto; text-wrap: balance; }
+  /* the pitch reads as a note from the Don himself, so Owl Capone stands beside it */
+  .pitch { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .pitch__owl { margin: 0; }
+  .pitch__owl img { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 22px rgba(0,0,0,.45)); }
+  .pitch__quote { font: 400 clamp(32px, 4.2vw, 50px)/1.18 var(--f-display); color: var(--cream); -webkit-text-stroke: .6px currentColor; max-width: 20ch; text-wrap: balance; }
   .pitch__quote em { font-style: normal; color: var(--gold-hi); }
-  .pitch__body { margin: 30px auto 0; max-width: 58ch; color: var(--cream-soft); text-wrap: pretty; }
-  .pitch__sign { margin-top: 26px; font-style: italic; color: var(--gold); font-size: 17px; }
+  .pitch__body { margin: 26px 0 0; max-width: 58ch; color: var(--cream-soft); text-wrap: pretty; }
+  .pitch__sign { margin-top: 22px; font-style: italic; color: var(--gold); font-size: 17px; }
   .pitch .rule { max-width: 320px; margin: 34px auto 0; }
 
   /* =============================== SUSPECTS =============================== */
@@ -410,6 +413,7 @@
     .phase__band { flex-wrap: wrap; }
     .phase__pun { margin-left: 100px; }
     .ranger { grid-template-columns: 1fr; margin-top: 110px; }
+    .pitch { grid-template-columns: 1fr; text-align: center; } .pitch__owl { width: min(55%, 220px); margin: 0 auto; } .pitch .fan { margin: 0 auto 22px !important; } .pitch__quote, .pitch__body { margin-left: auto; margin-right: auto; }
     .ranger__pic { min-height: 230px; }
     .ranger__pic img { height: 310px; }
     .ranger__pic { padding: 16px 16px 0; }
@@ -530,10 +534,13 @@
   </div>
 
   <div class="wrap pitch" style="margin-top:var(--pad-y)">
-    <svg class="fan" style="margin:0 auto 22px" aria-hidden="true"><use href="#fan"/></svg>
+    <figure class="pitch__owl"><img src="assets/owl-figure.png" alt="Owl Capone, the Don, leaning on his cane in a fedora and long coat" loading="lazy" /></figure>
+    <div class="pitch__txt">
+    <svg class="fan" style="margin:0 0 22px" aria-hidden="true"><use href="#fan"/></svg>
     <p class="pitch__quote">Some games are a walk in the park, but in this one, <em>you'll steal it.</em></p>
     <p class="pitch__body">Cute critters hit hard times. In this asymmetric dice and worker-placement game for 1–5 players, you'll run a critter syndicate and fight for control of 1930s Central Park — New York City's up-and-coming 6th Burrow. By Day, walk the park harvesting food dice and materials. By Night, everyone pulls their crimes at once, and every job you pull off moves your crew in at the scene. But don't get too greedy. Your rivals might sic the Bark Ranger on your tail.</p>
     <p class="pitch__sign">Signed, O. Capone — though he denies everything.</p>
+    </div>
   </div>
 </section>
 
@@ -542,7 +549,7 @@
   <div class="wrap">
     <div class="head head--center">
       <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
-      <h2>Meet the <em>Suspects.</em></h2>
+      <h2>Meet the <em>Crew.</em></h2>
       <p class="lede">Five critters. Five rap sheets. One park, and not enough room for all of them.</p>
     </div>
     <div class="suspects" id="cc-suspects"></div>
