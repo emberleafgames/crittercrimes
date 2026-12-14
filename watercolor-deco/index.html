@@ -223,6 +223,9 @@
   @media (prefers-reduced-motion: no-preference) { .hero__owlimg { animation: cc-lean 7s ease-in-out infinite alternate; transform-origin: 50% 100%; } }
   @keyframes cc-lean { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
 
+  .head__sub { margin-top: 10px; font: 600 14px/1.4 var(--f-label); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
+  .wc--teal .head__sub { color: var(--gold-hi); }
+
   /* entrance: one authored moment, content visible by default */
   @media (prefers-reduced-motion: no-preference) {
     .hero__brand, .hero__copy { animation: cc-rise .9s cubic-bezier(.16,1,.3,1) both; }
@@ -584,6 +587,7 @@
     <div class="head head--center">
       <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
       <h2>Roll the <em>Tape</em></h2>
+      <p class="head__sub">View the Quick Pitch Video</p>
     </div>
     <div class="frame frame--fill">
       <div class="video">
