@@ -404,6 +404,16 @@
   .step .step__badge { position: absolute; left: 50%; top: -38px; width: 76px; height: 76px; transform: translateX(-50%); filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); z-index: 2; }
   .step .line { font-style: italic; color: var(--gold); font-size: 15px; margin: 4px 0 8px; }
   .step p { font-size: 16px; line-height: 1.5; color: var(--cream-soft); }
+  /* Day phase (Brian 12/14): the dawn paint runs from the band down behind the Explore and Harvest steps */
+  .phase--day { position: relative; padding-bottom: 30px; }
+  .phase--day::before { content: ""; position: absolute; inset: 0; z-index: 0; background: url(assets/paint-dawn.jpg) center top / 600px auto, #d9a35c;
+    -webkit-mask: url(assets/edge-top.png) top / 100% 18px no-repeat, url(assets/edge-bottom.png) bottom / 100% 18px no-repeat, linear-gradient(#000, #000) 0 17px / 100% calc(100% - 34px) no-repeat;
+            mask: url(assets/edge-top.png) top / 100% 18px no-repeat, url(assets/edge-bottom.png) bottom / 100% 18px no-repeat, linear-gradient(#000, #000) 0 17px / 100% calc(100% - 34px) no-repeat; }
+  .phase--day > * { position: relative; z-index: 1; }
+  .phase--day .phase__band--day { background: none; -webkit-mask: none; mask: none; }
+  .phase--day .steps { padding: 0 clamp(20px, 3vw, 34px); }
+  .phase--day .step h4 { color: #5a3413; -webkit-text-stroke: .5px currentColor; }
+  .phase--day .step p { color: var(--night); }
 
   /* Bark Ranger: torn dusk-paint strip like the phase bands, with his cut-out figure stepping out over the top edge */
   .ranger { position: relative; display: grid; grid-template-columns: 250px 1fr; margin-top: 96px; }
@@ -860,7 +870,7 @@
   }).join('');
 
   $('cc-phases').innerHTML = PHASES.map(function (p) {
-    return '<div class="phase"><div class="phase__band phase__band--' + p.id + '"><img src="' + p.icon + '" alt="" />' +
+    return '<div class="phase phase--' + p.id + '"><div class="phase__band phase__band--' + p.id + '"><img src="' + p.icon + '" alt="" />' +
       '<div><h3>' + esc(p.title || p.name + ' Phase') + '</h3><p>' + esc(p.intro) + '</p></div><span class="phase__pun">“' + esc(p.pun) + '”</span></div>' +
       '<div class="steps">' + p.steps.map(function (s) {
         if (s.media) return '<div class="step step--media"><div class="step__screen"><div class="step__media frame frame--fill"><video src="' + s.media + '" poster="' + s.poster + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(s.name) + ' in action"></video></div><img class="step__badge" src="' + s.cap + '" alt="" loading="lazy" /></div>' +
