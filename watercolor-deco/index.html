@@ -273,6 +273,22 @@
   .rap { padding-top: 14px; padding-bottom: 8px; font-size: 15.5px; color: var(--cream-soft); line-height: 1.5; }
   .rap b { color: var(--gold); font: 600 13px/1 var(--f-label); letter-spacing: .14em; text-transform: uppercase; margin-right: 6px; }
 
+
+  /* ================================ SCROLL REVEALS ================================
+     Things ease in as they scroll into view. Only when JS runs and the visitor hasn't asked
+     for reduced motion (html.rv-on); otherwise everything is simply visible. */
+  html.rv-on [data-rv] { transition: opacity .9s cubic-bezier(.16,1,.3,1), translate .9s cubic-bezier(.16,1,.3,1), scale .9s cubic-bezier(.16,1,.3,1), clip-path 1.1s cubic-bezier(.65,0,.35,1), filter .9s ease;
+    transition-delay: calc(var(--rv-i, 0) * 110ms); }
+  html.rv-on [data-rv="rise"]:not(.is-in)   { opacity: 0; translate: 0 28px; }
+  html.rv-on [data-rv="card"]:not(.is-in)   { opacity: 0; translate: 0 40px; scale: .96; }
+  html.rv-on [data-rv="photo"]              { clip-path: inset(-30px -30px -30px -30px); }
+  html.rv-on [data-rv="photo"]:not(.is-in)  { clip-path: inset(-30px -30px 100% -30px); opacity: .2; }
+  html.rv-on [data-rv="wipe"]               { clip-path: inset(-120px 0 0 0); }
+  html.rv-on [data-rv="wipe"]:not(.is-in)   { clip-path: inset(-120px 100% 0 0); }
+  html.rv-on [data-rv="left"]:not(.is-in)   { opacity: 0; translate: -48px 0; }
+  html.rv-on [data-rv="right"]:not(.is-in)  { opacity: 0; translate: 48px 0; }
+  html.rv-on [data-rv="fade"]:not(.is-in)   { opacity: 0; filter: blur(6px); }
+
   /* ================================ MEEPLES ================================ */
   .tag-card { display: inline-block; margin-top: 26px; padding: 16px 20px; border: 1px solid var(--gold); background: rgba(8,13,26,.35); }
   .tag-card b { display: block; font: 400 24px/1.15 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .4px currentColor; }
@@ -863,6 +879,54 @@
     wrap.addEventListener('pointerleave', function () { box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); });
   }
 })();
+
+  /* ---------- scroll reveals ---------- */
+  (function () {
+    if (!('IntersectionObserver' in window) || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    var groups = [
+      ['.head, .pitch__txt, .video-meta, .tag-card, .split > div > p, .split > div > .lede, .split > .body, .cta .wrap > *', 'rise'],
+      ['.frame--fill', 'photo'],
+      ['.pitch__owl', 'left'],
+      ['.cc-map-window', 'fade'],
+      ['.phase__band, .ranger', 'wipe'],
+      ['.forage .frame', 'card'],
+      ['.manifest li', 'rise']
+    ];
+    groups.forEach(function (g) {
+      document.querySelectorAll(g[0]).forEach(function (el) { if (!el.closest('.hero') && !el.hasAttribute('data-rv')) el.setAttribute('data-rv', g[1]); });
+    });
+    // staggered sets: each card waits a beat after its neighbour
+    ['#cc-suspects > *', '#cc-crimes > *', '.steps > *', '#cc-manifest > *', '.forage > *'].forEach(function (sel) {
+      var n = 0, last = null;
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (el.parentNode !== last) { n = 0; last = el.parentNode; }
+        if (!el.hasAttribute('data-rv')) el.setAttribute('data-rv', 'card');
+        el.style.setProperty('--rv-i', Math.min(n++, 5));
+      });
+    });
+    // clipped elements have no visible area to observe, so watch a stand-in parent for them
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        (e.target._rvFor || [e.target]).forEach(function (el) { el.classList.add('is-in'); });
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    document.querySelectorAll('[data-rv]').forEach(function (el) {
+      var kind = el.getAttribute('data-rv');
+      if (kind === 'photo' || kind === 'wipe') {
+        var host = el.parentElement;
+        (host._rvFor = host._rvFor || []).push(el);
+        io.observe(host);
+      } else io.observe(el);
+    });
+    // anything still waiting when the visitor hits the bottom of the page just shows
+    window.addEventListener('scroll', function () {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40)
+        document.querySelectorAll('[data-rv]:not(.is-in)').forEach(function (el) { el.classList.add('is-in'); });
+    }, { passive: true });
+    document.documentElement.classList.add('rv-on');
+  })();
 </script>
 </body>
 </html>
