@@ -86,6 +86,13 @@
     border-image: var(--frame-gold) 32 / 22px stretch;
   }
   .wc--sky .frame { border-image-source: var(--frame-deep); }
+  /* photo frames: like the box cover, the picture runs to the edge and the gold frame is laid over it */
+  .frame--fill { --fw: 22px; border: 0; border-image: none; background: none !important; }
+  .frame--fill::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    border: var(--fw) solid transparent; border-image: var(--frame-gold) 32 / var(--fw) stretch; }
+  .wc--sky .frame--fill::after { border-image-source: var(--frame-deep); }
+  .frame--fill > :first-child { display: block; }
+  .explore__cap { z-index: 3; }
 
   /* ---------- Headings ---------- */
   .fan { width: 80px; height: 40px; color: var(--gold); display: block; }
@@ -407,6 +414,7 @@
     .manifest li { grid-template-columns: 50px 1fr; }
     .manifest .t { grid-column: 2; text-align: left; margin-top: -6px; }
     .frame { border-width: 16px; border-image-width: 16px; }
+    .frame--fill { --fw: 16px; border-width: 0; }
     .step { grid-template-columns: 64px 1fr; padding: 18px; } .step img { width: 64px; height: 64px; }
   }
 </style>
@@ -454,7 +462,7 @@
 <section class="wc wc--sky bleed">
   <div class="wrap split">
     <a class="explore" href="https://www.emberleafgames.com/explore-the-table" target="_top" aria-label="Explore the Park: open the interactive 3D table">
-      <div class="frame">
+      <div class="frame frame--fill">
         <div class="explore__img"><img src="assets/explore-the-park.jpg" alt="A game of Critter Crimes in progress on a picnic table: the Central Park board, player boards, cards, dice trays and the box" loading="lazy" /></div>
         <span class="btn explore__cap">Explore the Park <svg class="arr"><use href="#arr"/></svg></span>
       </div>
@@ -475,7 +483,7 @@
       <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
       <h2>Roll the <em>Tape</em></h2>
     </div>
-    <div class="frame">
+    <div class="frame frame--fill">
       <div class="video">
         <iframe src="https://www.youtube-nocookie.com/embed/Y8LoNJci4j0?rel=0&amp;modestbranding=1" title="Critter Crimes — Pitch Video" loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -532,7 +540,7 @@
       <p class="lede">Every critter — and the Bark Ranger himself — gets a meeple of their own. <strong>Six suspects</strong>, ready to stand tall on the board.</p>
       <div class="tag-card"><b>6 meeples · 5 critters + 1 Bark Ranger</b><span>Owl · Rat · Turtle · Fox · Goose · Dog</span></div>
     </div>
-    <div class="photo frame"><img src="assets/meeples-group.jpg" alt="The six Critter Crimes wooden meeples lined up in Central Park" loading="lazy" /></div>
+    <div class="photo frame frame--fill"><img src="assets/meeples-group.jpg" alt="The six Critter Crimes wooden meeples lined up in Central Park" loading="lazy" /></div>
   </div>
 </section>
 
@@ -593,7 +601,7 @@
 <!-- ================================== BOX ================================== -->
 <section class="wc wc--sky bleed">
   <div class="wrap">
-    <div class="spread frame">
+    <div class="spread frame frame--fill">
       <img src="assets/component-spread-v3.jpg" loading="lazy"
         alt="Every Critter Crimes component laid out in front of the game box: the Central Park board, Conservatory Garden board, crime cards, character cards, player boards, burrow discs, getaway cars, material tiles, food dice, Capo bottlecaps, the Day/Night token, meeples and the trash bag" />
     </div>
@@ -604,7 +612,7 @@
           <h2>What's in <em>the Stash.</em></h2>
           <p class="lede">Everything the Precinct confiscated — and the publisher repackaged as components. Each box is the result of a successful raid. These are the game components.</p>
         </div>
-        <div class="stash-photo frame"><img src="assets/hero-pieces.jpg" loading="lazy" alt="The Critter Crimes box standing upright with the five gang meeples, the crime deck, Capo bottlecaps and food dice in front of it" /></div>
+        <div class="stash-photo frame frame--fill"><img src="assets/hero-pieces.jpg" loading="lazy" alt="The Critter Crimes box standing upright with the five gang meeples, the crime deck, Capo bottlecaps and food dice in front of it" /></div>
       </div>
       <ul class="manifest" id="cc-manifest"></ul>
     </div>
