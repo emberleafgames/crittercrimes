@@ -757,7 +757,7 @@
 
   $('cc-crimes').innerHTML = CRIMES.map(function (a) {
     return '<article class="crime frame"><div class="crime__top"><img src="' + a.cap + '" alt="" loading="lazy" /><div><h3>' + a.name + '</h3>' +
-      '<p class="label crime__skill">Skill · ' + a.skill + '</p></div></div>' +
+      '</div></div>' +
       '<img class="crime__card" src="' + a.card + '" alt="' + esc(a.cardName) + ' card" loading="lazy" />' +
       '<p class="crime__name">' + esc(a.cardName) + '</p><p class="crime__line">“' + esc(a.line) + '”</p><p>' + esc(a.desc) + '</p></article>';
   }).join('');
