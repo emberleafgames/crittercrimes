@@ -827,7 +827,7 @@
     return '<article class="crime frame"><div class="crime__top"><img src="' + a.cap + '" alt="" loading="lazy" /><div><h3>' + a.name + '</h3>' +
       '</div></div>' +
       '<img class="crime__card" src="' + a.card + '" alt="' + esc(a.cardName) + ' card" loading="lazy" />' +
-      '<p class="crime__name">' + esc(a.cardName) + '</p><p class="crime__line">“' + esc(a.line) + '”</p><p>' + esc(a.desc) + '</p></article>';
+      '<p class="crime__name">' + esc(a.cardName) + '</p><p>' + esc(a.desc) + '</p></article>';
   }).join('');
 
   $('cc-foods').innerHTML = FOODS.map(function (f) {
