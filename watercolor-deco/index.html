@@ -79,21 +79,23 @@
             mask: url(assets/edge-top.png) top / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% calc(100% - var(--edge) + 1px) no-repeat;
   }
 
-  /* ---------- Deco frame (corners traced from the box border) ---------- */
-  .frame {
-    position: relative; background-clip: padding-box;
-    border: 22px solid transparent;
-    border-image: var(--frame-gold) 32 / 22px stretch;
-  }
-  .wc--sky .frame { border-image-source: var(--frame-deep); }
-  /* photo frames: the picture sits right inside a single gold line with stepped corners (no gap, nothing over the picture) */
-  .frame--fill { display: flow-root; border: 0; border-image: none; background: none !important; padding: 0; }
-  .frame--fill::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  /* ---------- Deco frame ----------
+     One gold line with stepped corners (from the box border) plus small corner squares outside it.
+     The fill stops exactly at the gold line: two crossed rectangles follow the stepped corners,
+     so nothing spills outside the frame. Set --fill per frame. */
+  .frame { --fill: transparent; --pad: 24px;
+    position: relative; display: flow-root; padding: var(--pad);
+    background-image: linear-gradient(var(--fill), var(--fill)), linear-gradient(var(--fill), var(--fill)), linear-gradient(var(--fill), var(--fill));
+    background-position: 3px 11px, 11px 3px, 11px calc(100% - 3px); background-repeat: no-repeat;
+    background-size: calc(100% - 6px) calc(100% - 22px), calc(100% - 22px) 8px, calc(100% - 22px) 8px; }
+  .frame::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
     border: 20px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23C8935A' stroke-width='3'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E") 20 / 20px stretch; }
-  .wc--sky .frame--fill::after { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%239A6A36' stroke-width='3'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E"); }
-  .frame--fill::before { content: ""; position: absolute; inset: -5px; z-index: 2; pointer-events: none;
+  .frame::before { content: ""; position: absolute; inset: -5px; z-index: 2; pointer-events: none;
     border: 20px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23C8935A' stroke-width='2'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E") 20 / 20px stretch; }
-  .wc--sky .frame--fill::before { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%239A6A36' stroke-width='2'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E"); }
+  .wc--sky .frame::after { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%239A6A36' stroke-width='3'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E"); }
+  .wc--sky .frame::before { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%239A6A36' stroke-width='2'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E"); }
+  /* photo frames: the picture fills right up to the gold line */
+  .frame--fill { --pad: 0px; }
   .frame--fill > :first-child { display: block; margin: 3px; width: calc(100% - 6px) !important; --n: 8px;
     clip-path: polygon(var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n), 100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%, var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n)); }
   .explore__cap { z-index: 3; }
@@ -206,7 +208,6 @@
   .split { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
   .split--rev { grid-template-columns: .9fr 1.1fr; }
   .explore { display: block; text-decoration: none; color: inherit; }
-  .explore .frame { background: rgba(255,255,255,.25); }
   .explore__img { aspect-ratio: 4 / 3; overflow: hidden; }
   .explore__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .4s ease; }
   .explore:hover .explore__img img, .explore:focus-visible .explore__img img { transform: scale(1.035); filter: brightness(1.05) saturate(1.05); }
@@ -245,11 +246,13 @@
   /* =============================== SUSPECTS =============================== */
   .suspects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 28px; }
   /* each card spans 5 shared rows (subgrid), so name, ability, prefers and charges line up across a row of cards */
-  .suspect { grid-column: span 2; grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 28px; background: rgba(14, 22, 42, .9); color: var(--cream); }
+  .suspect { grid-column: span 2; grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 28px; --fill: rgba(14, 22, 42, .92); color: var(--cream); }
   .suspect > :not(.suspect__arch) { padding-left: 10px; padding-right: 10px; }
   .suspect:nth-child(4) { grid-column: 2 / span 2; }
   .suspect:nth-child(5) { grid-column: 4 / span 2; }
-  .suspect.frame { border-width: 18px; border-image-width: 18px; border-image-source: var(--frame-gold); }
+  .suspect.frame { --pad: 20px; }
+  .wc--sky .suspect.frame::after { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23C8935A' stroke-width='3'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E"); }
+  .wc--sky .suspect.frame::before { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23C8935A' stroke-width='2'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E"); }
   .suspect__arch { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0 / 46% 46% 0 0; overflow: hidden; background: #e9d9b8; }
   .suspect__arch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 5px rgba(14,22,42,.9), inset 0 0 0 6px var(--gold); pointer-events: none; }
   .suspect__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
@@ -276,8 +279,8 @@
 
   /* ================================= CRIMES ================================= */
   .crimes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .crime { background: var(--navy-card); display: flex; flex-direction: column; }
-  .crime.frame { border-width: 16px; border-image-width: 16px; }
+  .crime { --fill: var(--navy-card); display: flex; flex-direction: column; }
+  .crime.frame { --pad: 18px; }
   .crime__top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 4px 4px 0; }
   .crime__top img { width: 46px; height: 46px; flex-shrink: 0; }
   .crime h3 { font: 400 30px/1 var(--f-display); color: var(--gold-hi); -webkit-text-stroke: .5px currentColor; }
@@ -290,7 +293,7 @@
 
   /* ================================= FORAGE ================================= */
   .forage { max-width: 860px; margin: 0 auto; display: grid; gap: 26px; }
-  .forage .frame { background: rgba(255,255,255,.38); padding: 10px 12px 14px; }
+  .forage .frame { --fill: rgba(255,255,255,.38); --pad: 18px 22px 20px; }
   .forage__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 16px; }
   .forage__head h3 { white-space: nowrap; }
   .forage__head h3 { font: 400 28px/1 var(--f-display); color: var(--ink); -webkit-text-stroke: .5px currentColor; }
@@ -342,7 +345,6 @@
 
   /* ================================== BOX ================================== */
   .spread { margin-bottom: clamp(48px, 7vw, 80px); }
-  .spread.frame { background: #2a2a2e; }
   .spread img { width: 100%; height: auto; }
   .manifest { list-style: none; padding: 0; }
   .manifest li { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(138,93,44,.35); }
@@ -350,7 +352,6 @@
   .manifest .i { font-size: 17px; line-height: 1.35; color: var(--ink); }
   .manifest .t { color: var(--gold-deep); font-size: 12px; text-align: right; }
   .stash-photo { margin-top: 36px; }
-  .stash-photo.frame { background: #b0a79c; }
   .stash-photo img { width: 100%; height: auto; }
 
   /* ================================== CTA ================================== */
@@ -374,7 +375,8 @@
   /* ================================= POP-UP ================================= */
   .pop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(6, 10, 20, .74); }
   .pop[hidden] { display: none; }
-  .pop__card { background-clip: padding-box !important; position: relative; width: 100%; max-width: 560px; max-height: calc(100vh - 36px); overflow-y: auto; text-align: center; padding: 26px 22px 18px; background: url(assets/paint-night.jpg) center / cover padding-box, var(--night) padding-box; }
+  .pop__card { position: relative; width: 100%; max-width: 560px; max-height: calc(100vh - 36px); overflow-y: auto; text-align: center; --fill: var(--night); --pad: 40px 36px 30px; background-image: url(assets/paint-night.jpg), linear-gradient(var(--fill), var(--fill)), linear-gradient(var(--fill), var(--fill)), linear-gradient(var(--fill), var(--fill)); background-position: 11px 11px, 3px 11px, 11px 3px, 11px calc(100% - 3px); background-size: calc(100% - 22px) calc(100% - 22px), calc(100% - 6px) calc(100% - 22px), calc(100% - 22px) 8px, calc(100% - 22px) 8px; }
+  .pop__card::before { display: none; }
   .pop__card img.seal { width: 84px; height: 84px; margin: 0 auto 10px; }
   .pop__card h2 { font-size: clamp(34px, 6vw, 44px); }
   .pop__card .lede { margin: 12px auto 22px; font-size: 17px; }
@@ -430,8 +432,7 @@
     .phase__pun { margin-left: 0; white-space: normal; }
     .manifest li { grid-template-columns: 50px 1fr; }
     .manifest .t { grid-column: 2; text-align: left; margin-top: -6px; }
-    .frame { border-width: 16px; border-image-width: 16px; }
-    .frame--fill { border-width: 0; }
+    .frame { --pad: 18px; } .frame--fill { --pad: 0px; }
     .step { grid-template-columns: 64px 1fr; padding: 18px 0; } .step img { width: 64px; height: 64px; }
   }
 </style>
