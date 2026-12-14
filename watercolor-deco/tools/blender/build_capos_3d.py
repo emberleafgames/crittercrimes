@@ -3,7 +3,8 @@
 The flat Capo tokens (build_capos_v3.py) stay as they are. This adds a second, sculpted version of each:
 a real crown cap at game size (16.6 mm crimp-to-crimp, the Capo silhouettes on the player mat):
   - flat printed top: the Artboard 6-9 art inside the drawn crimp, on lacquered metal
-  - rounded shoulder and a 21-flute crimped skirt in bronze metal, 0.22 mm sheet thickness
+  - rounded shoulder and a 21-flute crimped skirt in shiny metal of the cap's own colour, 0.22 mm sheet
+  - 2.5 mm tall (a real crown cap's profile flattened 35%, Brian 12/14)
 Each one is saved as  Tokens/Capo <Name> 3D.blend  with one collection  TOKEN_Capo <Name> 3D
 (link it like any other component) and the object and collection are marked as Blender assets,
 so the Tokens folder can be added as an Asset Library (Preferences > File Paths) to drag them in.
@@ -37,6 +38,7 @@ PROFILE = [(0.0, 3.86, 0), (2.0, 3.85, 0), (4.0, 3.83, 0), (5.6, 3.80, 0), (6.3,
            (7.98, 2.00, 0.55), (8.08, 1.45, 0.58), (8.17, 0.90, 0.58), (8.24, 0.45, 0.56), (8.30, 0.15, 0.52),
            (8.28, 0.02, 0.50), (8.18, 0.0, 0.46)]
 N_ART = 6                # rings 0..5 are the printed top
+ZS = 0.65                # v2 (Brian 12/14): 35% flatter than a real crown cap -> 2.5 mm tall, like the flat Capos
 
 
 def cap_mesh(name):
@@ -45,14 +47,14 @@ def cap_mesh(name):
     rings = []
     for i, (r, z, depth) in enumerate(PROFILE):
         if r == 0:
-            rings.append([bm.verts.new((0, 0, z * MM))]); continue
+            rings.append([bm.verts.new((0, 0, z * ZS * MM))]); continue
         ring = []
         for k in range(SEG):
             th = 2 * math.pi * k / SEG
             # crimp: peaks at r, rounded valleys 'depth' in (cos^2 gives broad lobes, narrow folds)
             c = 0.5 + 0.5 * math.cos(FLUTES * th)
             rr = r - depth * (1 - c ** 0.6)
-            ring.append(bm.verts.new((rr * math.cos(th) * MM, rr * math.sin(th) * MM, z * MM)))
+            ring.append(bm.verts.new((rr * math.cos(th) * MM, rr * math.sin(th) * MM, z * ZS * MM)))
         rings.append(ring)
     faces = []
     for k in range(SEG):                                   # top fan
@@ -117,11 +119,11 @@ def art_mat(name, img_path):
     return m
 
 
-BRONZE = cc.srgb('#B27B4E')
-CAPS = (('Artboard6', 'Owl'), ('Artboard7', 'Turtle'), ('Artboard8', 'Flame'), ('Artboard9', 'Feather'))
+# v2 (Brian 12/14): the sides are shiny metal in each cap's own colour (sampled from the art's coloured disc), not brass
+CAPS = (('Artboard6', 'Owl', '#4A70A8'), ('Artboard7', 'Turtle', '#8FAA45'), ('Artboard8', 'Flame', '#8445A6'), ('Artboard9', 'Feather', '#E08A2E'))
 stamp = datetime.date.today().isoformat()
 built = []
-for art, nm in CAPS:
+for art, nm, col in CAPS:
     dst = os.path.join(a.root, 'Tokens', f'Capo {nm} 3D.blend')
     if os.path.exists(dst) and not a.still:
         arch = os.path.join(a.root, 'Tokens', 'Archive', f'before 3D caps {stamp}')
@@ -133,7 +135,7 @@ for art, nm in CAPS:
     ob = cap_mesh(f'Capo {nm} 3D')
     coll.objects.link(ob)
     ob.data.materials.append(art_mat(f'Capo {nm} print', os.path.join(T, art + '.png')))
-    ob.data.materials.append(metal_mat(f'Capo {nm} metal', BRONZE, 0.26))
+    ob.data.materials.append(metal_mat(f'Capo {nm} metal', cc.srgb(col), 0.2))
     for thing in (ob, coll):
         try:
             thing.asset_mark()
@@ -150,15 +152,15 @@ for art, nm in CAPS:
 if a.still:                                              # cloud check: all four caps in one still
     cc.new_file(); sc = bpy.context.scene
     obs = []
-    for i, (art, nm) in enumerate(CAPS):
+    for i, (art, nm, col) in enumerate(CAPS):
         ob = cap_mesh(f'Capo {nm} 3D'); sc.collection.objects.link(ob)
         ob.data.materials.append(art_mat(f'p{nm}', os.path.join(T, art + '.png')))
-        ob.data.materials.append(metal_mat(f'm{nm}', BRONZE, 0.26))
+        ob.data.materials.append(metal_mat(f'm{nm}', cc.srgb(col), 0.2))
         ob.location = ((i - 1.5) * 0.021, 0, 0)
         if i == 3:
-            ob.location = ((i - 1.5) * 0.021, 0.004, 0.0105); ob.rotation_euler = (math.radians(-110), 0, math.radians(20))
+            ob.location = ((i - 1.5) * 0.021, 0.004, 0.0105); ob.rotation_euler = (math.radians(55), 0, math.radians(-15))
         obs.append(ob)
-    cam, tgt = cc.studio(target=(0, 0, 0.002), cam_loc=(0, -0.11, 0.085), lens=85,
+    cam, tgt = cc.studio(target=(0, 0, 0.002), cam_loc=(0, -0.16, 0.115), lens=85,
                          floor_rgba=cc.srgb('#1B1418'), world_rgba=cc.srgb('#C69C5B'), world_strength=0.4,
                          sweep_y=0.3, key=12, fill=3, rim=8)
     cam.data.clip_start = 0.002
@@ -167,6 +169,7 @@ if a.still:                                              # cloud check: all four
     bpy.ops.render.render(write_still=True)
 if not a.still:                                          # keep a copy of this builder with the other asset scripts
     keep = os.path.join(a.root, 'Scripts', 'build_capos_3d.py')
-    if os.path.abspath(__file__) != os.path.abspath(keep) and not os.path.exists(keep):
-        shutil.copy2(__file__, keep)
+    me_ = globals().get('__file__')
+    if me_ and os.path.abspath(me_) != os.path.abspath(keep) and not os.path.exists(keep):
+        shutil.copy2(me_, keep)
 print('capo3d: built', built, flush=True)

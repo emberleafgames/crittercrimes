@@ -101,7 +101,7 @@ for fc in fcurves_of(cards[4]):
 
 # ------------------------------------------------------------------ two Feather Capos pop out of his Case icon
 ICON = owl_pt(0.566, 0.207, CARD_T)
-CAP_H = 3.86 * MM; STACK = 3.9 * MM; HOVER = 0.011
+CAP_H = 2.51 * MM; STACK = 2.55 * MM; HOVER = 0.011
 YAW = rad(-8); TILT = rad(22); G = 0.42
 caps = [link('Tokens', 'TOKEN', 'Capo Feather 3D', ICON - Vector((0, 0, 0.02)), name=f'Feather Cap {i + 1}') for i in range(2)]
 def b_rise(t, t0):

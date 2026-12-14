@@ -145,8 +145,8 @@ def car_at(t):
 
 # ------------------------------------------------------------------ two Flame Capos pop out of Vixcent's Fence icon
 ICON = vix_pt(0.775, 0.207, CARD_T)              # centre of the purple Fence Capo icon on her card
-CAP_H = 3.86 * MM                                # height of the 3D cap (Capo <Name> 3D.blend)
-STACK = 3.9 * MM                                 # the upper cap sits right on top of the one below
+CAP_H = 2.51 * MM                                # height of the 3D cap (Capo <Name> 3D.blend)
+STACK = 2.55 * MM                                 # the upper cap sits right on top of the one below
 HOVER = 0.011                                    # the stack floats this far above the card
 YAW = rad(-14)                                   # art upright to the camera
 TILT = rad(22)                                   # tops tipped toward the camera
