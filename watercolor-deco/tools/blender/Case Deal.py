@@ -143,7 +143,7 @@ for f in range(1, NF + 1):
                 zA = zb + STACK
     zB = b_rise(t, T2)
     spinA = 2 * math.pi * (1 - (1 - min(1.0, max(0.0, (t - T1) / 0.5))) ** 2)
-    spinA += math.pi * (1 - (1 - min(1.0, max(0.0, (t - T2 - 0.15) / 0.45))) ** 2)
+    spinA += 2 * math.pi * (1 - (1 - min(1.0, max(0.0, (t - T2 - 0.15) / 0.6))) ** 2)   # full turn: art ends upright
     spinB = 2 * math.pi * (1 - (1 - min(1.0, max(0.0, (t - T2) / 0.5))) ** 2)
     for c, z, sp in ((caps[0], zA, spinA), (caps[1], zB, spinB)):
         lift = max(0.0, min(1.0, (z + CAP_H) / (HOVER + CAP_H)))
