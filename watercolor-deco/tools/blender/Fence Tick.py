@@ -144,7 +144,7 @@ def car_at(t):
     return p, pitch
 
 # ------------------------------------------------------------------ two Flame Capos pop out of Vixcent's Fence icon
-ICON = vix_pt(0.795, 0.257, CARD_T)              # centre of the purple Fence Capo icon on her card
+ICON = vix_pt(0.775, 0.207, CARD_T)              # centre of the purple Fence Capo icon on her card
 CAP_H = 3.86 * MM                                # height of the 3D cap (Capo <Name> 3D.blend)
 STACK = 3.9 * MM                                 # the upper cap sits right on top of the one below
 HOVER = 0.011                                    # the stack floats this far above the card
@@ -235,11 +235,11 @@ def P(v):
 proj = {}
 for f in range(1, NF + 1):
     sc.frame_set(f)
-    box = [P(vix_pt(u, v, CARD_T + 0.0002)) for u, v in ((0.74, 0.205), (0.955, 0.205), (0.955, 0.31), (0.74, 0.31))]
+    box = [P(vix_pt(u, v, CARD_T + 0.0002)) for u, v in ((0.701, 0.157), (0.924, 0.157), (0.924, 0.273), (0.701, 0.273))]   # true icon + 2 box (no post shift needed)
     proj[f - 1] = dict(box=box, die=P(die.matrix_world.translation),
                        caps=[P(c.matrix_world.translation + Vector((0, 0, CAP_H / 2))) for c in caps],
                        car=P(car.matrix_world.translation))
-json.dump(dict(fps=FPS, ticks=[t for t, _ in TICKS], frames=proj), open(os.path.join(A.out, 'fence_proj.json'), 'w'))
+json.dump(dict(fps=FPS, box_shift=0, ticks=[t for t, _ in TICKS], frames=proj), open(os.path.join(A.out, 'fence_proj.json'), 'w'))
 
 if A.stills:
     sc.render.resolution_percentage = A.still_pct; sc.cycles.samples = A.still_samples
