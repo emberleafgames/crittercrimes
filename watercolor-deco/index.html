@@ -376,6 +376,9 @@
   .pair .food { width: 70px; margin: -6px -8px; }
   .token { width: 100%; max-width: 96px; margin: 0 auto 10px; filter: drop-shadow(0 4px 6px rgba(22,33,58,.3)); }
   .forage__grid .label { color: var(--ink); font-size: 13px; }
+  .forage__clip { margin: 0 auto; width: 100%; max-width: 620px; }
+  .forage__clip video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #0c1220; }
+  .forage__clip figcaption { margin-top: 12px; text-align: center; font-style: italic; color: var(--gold-deep); font-size: 15px; }
 
   /* =============================== HOW TO PLAY =============================== */
   .phase { margin-bottom: 40px; }
@@ -683,6 +686,10 @@
         <div class="forage__head"><h3>Materials</h3><span class="line"></span></div>
         <div class="forage__grid" id="cc-mats"></div>
       </div>
+      <figure class="forage__clip">
+        <div class="frame frame--fill"><video src="assets/action-burrow.mp4" poster="assets/action-burrow.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Lucy locks a Leaf into her burrow at The MET and scores 3"></video></div>
+        <figcaption>Lock a material in, and the burrow disc it displaces flies to the Scene of your Crime.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
