@@ -1,4 +1,5 @@
 """Explore Walk - website clip for the Explore step (Brian, 12/14 comment on the deco draft).
+v5 (Brian 12/15): Tommy walks instead of Lucy (--walker tommy, the default; Lucy is hidden for the shot).
 Lucy walks the path from North Meadow down to East Hill; a Bark token rises out of the ground there,
 pops up off the board and hovers, glowing (glow added in post from walk_proj.json).
 Harvest variant (same walk, same camera, so the two clips run in step side by side): as Lucy passes North Meadow a
@@ -18,6 +19,7 @@ ap.add_argument('--samples', type=int, default=24)
 ap.add_argument('--only', default='')          # e.g. explore
 ap.add_argument('--frames', default='frames3')  # output folder name
 ap.add_argument('--reuse', default='')          # copy frames before the token rises from this folder
+ap.add_argument('--walker', default='tommy')    # v5 (Brian 12/15): Tommy walks the park instead of Lucy
 W = ap.parse_args(argv)
 R = W.root
 HTP = os.path.join(R, 'Assemblies', 'How To Play')
@@ -33,6 +35,7 @@ from mathutils import Vector, Euler
 F, FPS, MM, rad, fcurves_of = g['F'], g['FPS'], g['MM'], g['rad'], g['fcurves_of']
 sc = g['sc']; cam_obj = g['cam_obj']; CAM = g['CAM']; LOC = g['LOC']; MEEP = g['MEEP']; MAP_T = g['MAP_T']
 lucy = g['lucy']; dice = g['dice']; piece = g['piece']; TOK_T = g['TOK_T']
+walker = g[W.walker]
 
 T0 = g['at']('06c', 0.05)
 DUR = 7.5
@@ -69,6 +72,15 @@ yd_fly = link_die('Walk Yellow fly')            # harvest variant: pops onto the
 # -- Lucy: walks the dashed path, then the yellow trail, to East Hill (waypoints in mm from the North Meadow circle,
 #    measured on the map art)
 sc.frame_set(F(T0)); lr = lucy.ob.rotation_euler.copy(); clear(lucy.ob)
+if walker is not lucy:
+    # Lucy steps out of the shot; the walker (Tommy) takes her place, upright at full size, facing the same way
+    lucy.ob.hide_render = True; lucy.ob.keyframe_insert('hide_render', frame=F(T0) - 1)
+    lucy.ob.hide_render = False; lucy.ob.keyframe_insert('hide_render', frame=F(T0 + DUR) + 2)
+    lucy.ob.hide_render = True; lucy.ob.keyframe_insert('hide_render', frame=F(T0 + DUR) + 1)
+    clear(walker.ob)
+    walker.ob.scale = (walker.base_s,) * 3
+    for t_ in (T0 - 0.2, T0 + DUR):
+        walker.ob.keyframe_insert('scale', frame=F(t_))
 PATH = [(0, 11.2), (1.5, 2), (2.5, -7), (3.5, -15), (6, -22.7), (7.3, -32), (6, -38.7), (4.9, -46.7), (4, -53.4),
         (4.7, -59.4), ((EH.x - NM.x) / MM, (EH.y - NM.y) / MM + 11.2)]
 pts = [nm(x, y) for x, y in PATH]
@@ -83,15 +95,15 @@ def along(s):
     return pts[-1]
 steps = [along(tot * k / n) for k in range(n + 1)]
 TW0, STEP = T0 + 0.7, 0.24
-key(lucy.ob, T0 - 0.2, steps[0], lr); key(lucy.ob, TW0, steps[0], lr)
+key(walker.ob, T0 - 0.2, steps[0], lr); key(walker.ob, TW0, steps[0], lr)
 t = TW0
 for k in range(1, n + 1):
     a, b = steps[k - 1], steps[k]; mid = (a + b) / 2 + Vector((0, 0, 3.2 * MM))
     w = rad(7 if k % 2 else -7)
-    key(lucy.ob, t + STEP * 0.5, mid, Euler((lr.x, lr.y + w * 0.6, lr.z + w), 'XYZ'))
-    key(lucy.ob, t + STEP, b, lr); t += STEP
+    key(walker.ob, t + STEP * 0.5, mid, Euler((lr.x, lr.y + w * 0.6, lr.z + w), 'XYZ'))
+    key(walker.ob, t + STEP, b, lr); t += STEP
 TARRIVE = t
-key(lucy.ob, T0 + DUR, steps[-1], lr)          # hold inside the cleared window: How To Play's later hop keys
+key(walker.ob, T0 + DUR, steps[-1], lr)        # hold inside the cleared window: How To Play's later hop keys
                                                 # (Great Hill > North Woods) sit just past it and pulled her north (v2 bug)
 print('walk: steps', n, 'path mm', round(tot / MM, 1), 'arrive', round(TARRIVE - T0, 2), flush=True)
 
@@ -120,7 +132,7 @@ CAM.cur = None
 CAM._key(T0 - 0.2, shot(-24, 0.125)); CAM._key(T0 + 2.6, shot(-24, 0.125))
 CAM._key(TARRIVE + 0.1, shot(-50, 0.125)); CAM._key(T0 + DUR, shot(-52, 0.122))
 
-for ob in [lucy.ob, tok, cam_obj] + [dice[('North Meadow', i)].ob for i in (0, 1)]:
+for ob in [walker.ob, tok, cam_obj] + [dice[('North Meadow', i)].ob for i in (0, 1)]:
     for fc in fcurves_of(ob):
         for k in fc.keyframe_points:
             k.interpolation = 'BEZIER'; k.handle_left_type = 'AUTO_CLAMPED'; k.handle_right_type = 'AUTO_CLAMPED'
