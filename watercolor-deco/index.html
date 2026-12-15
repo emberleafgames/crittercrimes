@@ -502,8 +502,9 @@
     .split, .split--rev { grid-template-columns: 1fr; }
     .split--rev > :first-child { order: 0; }
     .steps { grid-template-columns: 1fr; }
-    .phase__band { flex-wrap: wrap; }
-    .phase__pun { margin-left: 100px; }
+    .phase__band { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; row-gap: 0; }
+    .phase__band > div { display: contents; }
+    .phase__band p { grid-column: 1 / -1; margin-top: 12px; }
     .ranger { grid-template-columns: 1fr; margin-top: 110px; }
     .pitch { grid-template-columns: 1fr; text-align: center; } .pitch__owl { width: min(55%, 220px); margin: 0 auto; } .pitch .fan { margin: 0 auto 22px !important; } .pitch__quote, .pitch__body { margin-left: auto; margin-right: auto; } .pitch__sign { justify-content: center; }
     .ranger__pic { min-height: 230px; }
@@ -873,7 +874,7 @@
 
   $('cc-phases').innerHTML = PHASES.map(function (p) {
     return '<div class="phase phase--' + p.id + '"><div class="phase__band phase__band--' + p.id + '"><img src="' + p.icon + '" alt="" />' +
-      '<div><h3>' + esc(p.title || p.name + ' Phase') + '</h3><p>' + esc(p.intro) + '</p></div><span class="phase__pun">“' + esc(p.pun) + '”</span></div>' +
+      '<div><h3>' + esc(p.title || p.name + ' Phase') + '</h3><p>' + esc(p.intro) + '</p></div></div>' +
       '<div class="steps">' + p.steps.map(function (s) {
         if (s.media) return '<div class="step step--media"><div class="step__screen"><div class="step__media frame frame--fill"><video src="' + s.media + '" poster="' + s.poster + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(s.name) + ' in action"></video></div><img class="step__badge" src="' + s.cap + '" alt="" loading="lazy" /></div>' +
           '<div><h4>' + s.name + '</h4><p>' + esc(s.desc) + '</p></div></div>';
