@@ -438,6 +438,10 @@
   .ranger__pic { position: relative; z-index: 1; min-height: 250px; }
   .ranger__pic img { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; height: calc(100% + 70px); width: auto; max-width: none; filter: drop-shadow(0 10px 14px rgba(20,10,5,.35)); }
   .ranger__txt { position: relative; z-index: 1; }
+  .ranger__pic { grid-row: 1; }
+  .ranger__clip { position: relative; z-index: 1; grid-column: 1 / -1; margin: 0 auto; padding: 4px clamp(20px, 3vw, 36px) 34px; width: 100%; max-width: 760px; }
+  .ranger__clip video, .phase__clip video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #0c1220; }
+  .phase__clip { position: relative; margin: 4px auto 26px; padding: 0 clamp(20px, 3vw, 34px); max-width: 760px; }
   .ranger__txt { padding: 28px clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; }
   .ranger__txt .label { color: var(--gold-hi); }
   .ranger__head { display: flex; align-items: flex-end; gap: 14px; }
@@ -721,6 +725,9 @@
         <p class="ranger__sub">Don’t get caught with your tail between your legs!</p>
         <p>He is always out on pawtrol. Get caught with dirty paws and you’re off to the clink. You’ll be put on Pawroll until you can shift the blame off your back by turning in a Capo. Whoever is in last place can send him sniffing after a rival.</p>
       </div>
+      <figure class="ranger__clip">
+        <div class="frame frame--fill"><video src="assets/action-ranger.mp4" poster="assets/action-ranger.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A player reveals Water Gate, the Bark Ranger leaps from the Jail to The Great Lawn and arrests Tony Shellprano"></video></div>
+      </figure>
     </div>
   </div>
 </section>
@@ -842,6 +849,7 @@
         { name: 'Harvest', line: 'a good day to gather.', cap: CAPO.harvest, media: 'assets/action-harvest.mp4', poster: 'assets/action-harvest.jpg', desc: 'Pick up food dice along your path, up to your Harvest, then store them on your crime cards to power their abilities.' }
       ] },
     { id: 'night', name: 'Night', title: 'Night Time is Crime Time', icon: 'assets/icon-night.png', pun: 'crime sleeps late.',
+      clip: { media: 'assets/action-crime.mp4', poster: 'assets/action-crime.jpg', cap: 'fence', label: 'Rolling a 4 and a 3 plus two Fence Capos on The Great Catsby: 9 meets its cost of 8, success' },
       intro: 'Everyone commits their crimes simultaneously, reducing downtime amongst players! Pick a crime in secret, flip on “crime time!”, and roll your dice to commit the crime. If your roll meets or exceeds the challenge rating of the crime, you are successful!',
       steps: [
         { name: 'Case', line: 'every job starts with a plan.', cap: CAPO['case'], media: 'assets/action-case.mp4', poster: 'assets/action-case.jpg', desc: 'Once everyone has passed, draw crime cards equal to your Case modifier to line up tomorrow night’s jobs.' },
@@ -892,6 +900,7 @@
   $('cc-phases').innerHTML = PHASES.map(function (p) {
     return '<div class="phase phase--' + p.id + '"><div class="phase__band phase__band--' + p.id + '"><img src="' + p.icon + '" alt="" />' +
       '<div><h3>' + esc(p.title || p.name + ' Phase') + '</h3><p>' + esc(p.intro) + '</p></div></div>' +
+      (p.clip ? '<div class="phase__clip"><div class="frame frame--fill frame--cap-' + p.clip.cap + '"><video src="' + p.clip.media + '" poster="' + p.clip.poster + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(p.clip.label) + '"></video></div></div>' : '') +
       '<div class="steps">' + p.steps.map(function (s) {
         if (s.media) return '<div class="step step--media"><div class="step__screen"><div class="step__media frame frame--fill frame--cap-' + s.name.toLowerCase() + '"><video src="' + s.media + '" poster="' + s.poster + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(s.name) + ' in action"></video></div><img class="step__badge" src="' + s.cap + '" alt="" loading="lazy" /></div>' +
           '<div><h4>' + s.name + '</h4><p>' + esc(s.desc) + '</p></div></div>';
