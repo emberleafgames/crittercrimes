@@ -282,7 +282,7 @@
 
   /* ================================ PITCH ================================ */
   /* the pitch reads as a note from the Don himself, so Owl Capone stands beside it */
-  .pitch { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .pitch { display: grid; grid-template-columns: 1fr; max-width: 860px; gap: clamp(28px, 5vw, 72px); align-items: center; }
   .pitch__owl { margin: 0; }
   .pitch__owl img { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 22px rgba(0,0,0,.45)); }
   .pitch__quote { font: 400 clamp(32px, 4.2vw, 50px)/1.18 var(--f-display); color: var(--cream); -webkit-text-stroke: .6px currentColor; max-width: 20ch; text-wrap: balance; }
@@ -633,7 +633,6 @@
   </div>
 
   <div class="wrap pitch" style="margin-top:var(--pad-y)">
-    <figure class="pitch__owl"><img src="assets/owl-figure.png" alt="Owl Capone, the Don, leaning on his cane in a fedora and long coat" loading="lazy" /></figure>
     <div class="pitch__txt">
     <svg class="fan" style="margin:0 0 22px" aria-hidden="true"><use href="#fan"/></svg>
     <p class="pitch__quote">Some games are a walk in the park, but in this one, <em>you'll steal it.</em></p>
@@ -960,7 +959,6 @@
     var groups = [
       ['.head, .pitch__txt, .video-meta, .tag-card, .split > div > p, .split > div > .lede, .split > .body, .cta .wrap > *', 'rise'],
       ['.frame--fill', 'photo'],
-      ['.pitch__owl', 'left'],
       ['.cc-map-window', 'fade'],
       ['.phase__band, .ranger', 'wipe'],
       ['.forage .frame', 'card'],
