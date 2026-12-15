@@ -5,7 +5,7 @@ src='/tmp/gen4/out'; out=sys.argv[1]
 FONT='/tmp/lineup/josefin600.ttf'
 # key: (wash, wash mult, real height in inches, placard number or None)
 C={'owl':('acorn',1.0,22,'85'),'tommy':('blueberry',1.0,9,'73617'),'tony':('beetle',1.0,18,'1999'),
-   'vixcent':('egg',0.86,30,None),'lucy':('dandelion',0.9,34,'92168')}
+   'vixcent':('egg',0.86,30,'419'),'lucy':('dandelion',0.9,34,'92168')}
 W,H=600,750; INK=(60,34,16)
 def fmt(inch):
     inch=round(inch*4)/4
