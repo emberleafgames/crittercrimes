@@ -675,14 +675,10 @@
   <div class="wrap">
     <div class="head head--center">
       <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
-      <h2>Forage the <em>Park.</em></h2>
-      <p class="lede">Five foods to fuel your dice. Five materials to lock into your burrows. The Park gives — if you can take it without getting pinched.</p>
+      <h2>Build Burrows at the <em>Scenes of your Crimes.</em></h2>
+      <p class="lede">Five materials to lock into your burrows. The Park gives — if you can take it without getting pinched.</p>
     </div>
     <div class="forage">
-      <div class="frame">
-        <div class="forage__head"><h3>Food Dice</h3><span class="line"></span></div>
-        <div class="forage__grid" id="cc-foods"></div>
-      </div>
       <div class="frame">
         <div class="forage__head"><h3>Materials</h3><span class="line"></span></div>
         <div class="forage__grid" id="cc-mats"></div>
@@ -869,7 +865,7 @@
       '<p class="crime__name">' + esc(a.cardName) + '</p><p>' + esc(a.desc) + '</p></article>';
   }).join('');
 
-  $('cc-foods').innerHTML = FOODS.map(function (f) {
+  if ($('cc-foods')) $('cc-foods').innerHTML = FOODS.map(function (f) {
     return '<div><div class="pair"><img class="die" src="' + f.die + '" alt="' + f.name + ' die" loading="lazy" /><img class="food" src="' + f.icon + '" alt="" loading="lazy" /></div><span class="label">' + f.name + '</span></div>';
   }).join('');
   $('cc-mats').innerHTML = MATS.map(function (m) {
