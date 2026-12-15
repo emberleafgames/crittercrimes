@@ -99,6 +99,16 @@
   .frame--fill > :first-child { display: block; margin: 3px; width: calc(100% - 6px) !important; --n: 8px;
     clip-path: polygon(var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n), 100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%, var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n)); }
   .explore__cap { z-index: 3; }
+  /* Brian 12/15: each action clip's gilded frame takes its Capo's colour */
+  .frame--cap-explore::after { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%238FA142' stroke-width='4'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E"); }
+  .frame--cap-explore::before { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%238FA142' stroke-width='2.5'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E"); }
+  .frame--cap-harvest::after { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%235E6E92' stroke-width='4'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E"); }
+  .frame--cap-harvest::before { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%235E6E92' stroke-width='2.5'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E"); }
+  .frame--cap-case::after { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23C67A2C' stroke-width='4'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E"); }
+  .frame--cap-case::before { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23C67A2C' stroke-width='2.5'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E"); }
+  .frame--cap-fence::after { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%238E5289' stroke-width='4'%3E%3Cpath d='M1.5 20V9.5h8v-8H20M40 1.5h10.5v8h8V20M1.5 40v10.5h8v8H20M40 58.5h10.5v-8h8V40M20 1.5h20M20 58.5h20M1.5 20v20M58.5 20v20'/%3E%3C/svg%3E"); }
+  .frame--cap-fence::before { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%238E5289' stroke-width='2.5'%3E%3Cpath d='M1 1h12v12H1zM47 1h12v12H47zM1 47h12v12H1zM47 47h12v12H47z'/%3E%3C/svg%3E"); }
+  .phase__band::after { content: ""; position: absolute; left: clamp(20px, 3vw, 34px); right: clamp(20px, 3vw, 34px); bottom: 22px; height: 1px; background: currentColor; opacity: .35; }
 
   /* ---------- Headings ---------- */
   .fan { width: 80px; height: 40px; color: var(--gold); display: block; }
@@ -437,7 +447,7 @@
   .ranger__sub { font-style: italic; color: var(--gold-hi) !important; font-size: 19px !important; margin-bottom: 10px; }
 
   /* ================================== BOX ================================== */
-  .spread { margin-bottom: clamp(48px, 7vw, 80px); }
+  .spread { margin-top: clamp(40px, 6vw, 70px); }
   .spread img { width: 100%; height: auto; }
   .manifest { list-style: none; padding: 0; }
   .manifest li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(138,93,44,.35); }
@@ -699,8 +709,8 @@
   <div class="wrap">
     <div class="head">
       <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
-      <h2>How the Caper <em>Goes Down.</em></h2>
-      <p class="lede">Each round splits in two. By <strong style="color:var(--gold-hi)">Day</strong>, you explore and harvest. By <strong style="color:var(--gold-hi)">Night</strong>, everyone commits crimes at once, then cases the next job and fences the loot for points.</p>
+      <h2>How Each Turn is Structured: <em>Day &amp; Night.</em></h2>
+      <p class="lede">By <strong style="color:var(--gold-hi)">Day</strong>, you explore and harvest. By <strong style="color:var(--gold-hi)">Night</strong>, everyone commits crimes at once, then cases the next job and fences the loot for points.</p>
     </div>
     <div id="cc-phases"></div>
 
@@ -718,10 +728,6 @@
 <!-- ================================== BOX ================================== -->
 <section class="wc wc--sky bleed">
   <div class="wrap">
-    <div class="spread frame frame--fill">
-      <div class="zoom"><img src="assets/component-spread-v3.jpg" loading="lazy"
-        alt="Every Critter Crimes component laid out in front of the game box: the Central Park board, Conservatory Garden board, crime cards, character cards, player boards, burrow discs, getaway cars, material tiles, food dice, Capo bottlecaps, the Day/Night token, meeples and the trash bag" /></div>
-    </div>
     <div class="split manifest-grid" style="grid-template-columns:.9fr 1.1fr;align-items:start">
       <div>
         <div class="head" style="margin-bottom:0">
@@ -732,6 +738,10 @@
         <div class="stash-photo frame frame--fill"><div class="zoom"><img src="assets/hero-pieces.jpg" loading="lazy" alt="The Critter Crimes box standing upright with the five gang meeples, the crime deck, Capo bottlecaps and food dice in front of it" /></div></div>
       </div>
       <ul class="manifest" id="cc-manifest"></ul>
+    </div>
+    <div class="spread frame frame--fill">
+      <div class="zoom"><img src="assets/component-spread-v3.jpg" loading="lazy"
+        alt="Every Critter Crimes component laid out in front of the game box: the Central Park board, Conservatory Garden board, crime cards, character cards, player boards, burrow discs, getaway cars, material tiles, food dice, Capo bottlecaps, the Day/Night token, meeples and the trash bag" /></div>
     </div>
   </div>
 </section>
@@ -826,15 +836,15 @@
 
   var PHASES = [
     { id: 'day', name: 'Day', icon: 'assets/icon-day.png', pun: 'crime and shine.',
-      intro: 'One critter at a time, walk the park: scout the grounds, scoop up food dice and materials, and set up your next job.',
+      intro: 'One player at a time explores Central Park harvesting food dice and burrow building materials.',
       steps: [
         { name: 'Explore', line: 'casé the joint.', cap: CAPO.explore, media: 'assets/action-explore.mp4', poster: 'assets/action-explore.jpg', desc: 'Move your critter up to your Explore in steps across the park. Where you stop, collect a material, a Capo or a fresh crime card.' },
         { name: 'Harvest', line: 'a good day to gather.', cap: CAPO.harvest, media: 'assets/action-harvest.mp4', poster: 'assets/action-harvest.jpg', desc: 'Pick up food dice along your path, up to your Harvest, then store them on your crime cards to power their abilities.' }
       ] },
     { id: 'night', name: 'Night', title: 'Night Time is Crime Time', icon: 'assets/icon-night.png', pun: 'crime sleeps late.',
-      intro: 'Everyone commits their caper simultaneously, reducing downtime amongst players! Pick a crime in secret, flip on “crime time!”, and roll. Beat the cost and your crew moves in at the scene. Come up short and you’re Caught.',
+      intro: 'Everyone commits their crimes simultaneously, reducing downtime amongst players! Pick a crime in secret, flip on “crime time!”, and roll your dice to commit the crime. If your roll meets or exceeds the challenge rating of the crime, you are successful!',
       steps: [
-        { name: 'Case', line: 'every job starts with a plan.', cap: CAPO['case'], media: 'assets/action-case.mp4', poster: 'assets/action-case.jpg', desc: 'Once everyone has passed, draw crime cards equal to your Case to line up tomorrow night’s jobs.' },
+        { name: 'Case', line: 'every job starts with a plan.', cap: CAPO['case'], media: 'assets/action-case.mp4', poster: 'assets/action-case.jpg', desc: 'Once everyone has passed, draw crime cards equal to your Case modifier to line up tomorrow night’s jobs.' },
         { name: 'Fence', line: 'clean money. dirty paws.', cap: CAPO.fence, media: 'assets/action-fence.mp4', poster: 'assets/action-fence.jpg', desc: 'Sell your stolen loot to the underground market to gain points each night.' }
       ] }
   ];
@@ -883,7 +893,7 @@
     return '<div class="phase phase--' + p.id + '"><div class="phase__band phase__band--' + p.id + '"><img src="' + p.icon + '" alt="" />' +
       '<div><h3>' + esc(p.title || p.name + ' Phase') + '</h3><p>' + esc(p.intro) + '</p></div></div>' +
       '<div class="steps">' + p.steps.map(function (s) {
-        if (s.media) return '<div class="step step--media"><div class="step__screen"><div class="step__media frame frame--fill"><video src="' + s.media + '" poster="' + s.poster + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(s.name) + ' in action"></video></div><img class="step__badge" src="' + s.cap + '" alt="" loading="lazy" /></div>' +
+        if (s.media) return '<div class="step step--media"><div class="step__screen"><div class="step__media frame frame--fill frame--cap-' + s.name.toLowerCase() + '"><video src="' + s.media + '" poster="' + s.poster + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(s.name) + ' in action"></video></div><img class="step__badge" src="' + s.cap + '" alt="" loading="lazy" /></div>' +
           '<div><h4>' + s.name + '</h4><p>' + esc(s.desc) + '</p></div></div>';
         return '<div class="step"><img src="' + s.cap + '" alt="" loading="lazy" /><div><h4>' + s.name + '</h4><p>' + esc(s.desc) + '</p></div></div>';
       }).join('') + '</div></div>';
