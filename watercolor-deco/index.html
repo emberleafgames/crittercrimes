@@ -368,6 +368,10 @@
   .crime__skill { color: var(--cream-soft); margin-top: 4px; font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
   .crime__card { margin: 0 4px 16px; filter: drop-shadow(0 12px 18px rgba(0,0,0,.45)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .crime:hover .crime__card { transform: translateY(-6px) rotate(-1deg); }
+  .crime__cardwrap { position: relative; margin: 0 4px 16px; filter: drop-shadow(0 12px 18px rgba(0,0,0,.45)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .crime__cardwrap .crime__card { margin: 0; filter: none; transition: none; transform: none; display: block; width: 100%; }
+  .crime:hover .crime__cardwrap { transform: translateY(-6px) rotate(-1deg); }
+  .crime__cardvid { position: absolute; left: 10%; top: 12.43%; width: 79.6%; height: 56.86%; object-fit: cover; display: block; }
   .crime__name { font: 600 17px/1.2 var(--f-body); color: var(--gold-hi); padding: 0 4px; }
   .crime__line { font-style: italic; color: var(--gold); font-size: 15px; margin: 4px 0 8px; padding: 0 4px; }
   .crime p { font-size: 15.5px; line-height: 1.5; color: var(--cream-soft); padding: 0 4px 4px; }
@@ -837,7 +841,7 @@
       desc: 'Use your Harvest skill to commit Recipe crimes that let you manipulate your dice rolls.' },
     { name: 'Heist', skill: 'Fence', line: 'clean money. dirty paws.', cap: CAPO.fence, card: 'assets/card-great-catsby.png', cardName: 'The Great Catsby',
       desc: 'Use your Fence skill to commit Heist crimes that pay off big the moment you stash a die on them.' },
-    { name: 'Recruit', skill: 'Case', line: 'every gang needs muscle.', cap: CAPO['case'], card: 'assets/card-carlo-lambino.png', cardName: 'Carlo Lambino',
+    { name: 'Recruit', skill: 'Case', line: 'every gang needs muscle.', cap: CAPO['case'], card: 'assets/card-carlo-lambino.png', cardVideo: 'assets/card-carlo-cell.mp4', cardPoster: 'assets/card-carlo-cell.jpg', cardName: 'Carlo Lambino',
       desc: 'Use your Case skill to commit Recruit crimes that lend a hand at the start of every Day.' }
   ];
 
@@ -886,7 +890,10 @@
   $('cc-crimes').innerHTML = CRIMES.map(function (a) {
     return '<article class="crime frame"><div class="crime__top"><img src="' + a.cap + '" alt="" loading="lazy" /><div><h3>' + a.name + '</h3>' +
       '</div></div>' +
-      '<img class="crime__card" src="' + a.card + '" alt="' + esc(a.cardName) + ' card" loading="lazy" />' +
+      (a.cardVideo
+        ? '<div class="crime__cardwrap"><img class="crime__card" src="' + a.card + '" alt="' + esc(a.cardName) + ' card, behind bars" loading="lazy" />' +
+          '<video class="crime__cardvid" src="' + a.cardVideo + '" poster="' + a.cardPoster + '" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>'
+        : '<img class="crime__card" src="' + a.card + '" alt="' + esc(a.cardName) + ' card" loading="lazy" />') +
       '<p class="crime__name">' + esc(a.cardName) + '</p><p>' + esc(a.desc) + '</p></article>';
   }).join('');
 
