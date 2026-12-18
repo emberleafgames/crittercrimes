@@ -235,6 +235,7 @@
 
   .head__sub { margin-top: 10px; font: 600 14px/1.4 var(--f-label); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
   .wc--teal .head__sub { color: var(--gold-hi); }
+  .wc--sky .head__sub { color: var(--gold-deep); }
 
   /* entrance: one authored moment, content visible by default */
   @media (prefers-reduced-motion: no-preference) {
@@ -393,6 +394,7 @@
   .forage__clip { margin: 0 auto; width: 100%; max-width: 620px; }
   .forage__clip video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #0c1220; }
   .forage__clip figcaption { margin-top: 12px; text-align: center; font-style: italic; color: var(--gold-deep); font-size: 15px; }
+  .wc--night .forage__clip figcaption { color: var(--gold-hi); }
 
   /* =============================== HOW TO PLAY =============================== */
   .phase { margin-bottom: 40px; }
@@ -443,6 +445,7 @@
   .ranger__pic img { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; height: calc(100% + 70px); width: auto; max-width: none; filter: drop-shadow(0 10px 14px rgba(20,10,5,.35)); }
   .ranger__txt { position: relative; z-index: 1; }
   .ranger__pic { grid-row: 1; }
+  .ranger-sec .ranger { margin-top: 64px; }
   .ranger__clip { position: relative; z-index: 1; grid-column: 1 / -1; margin: 0 auto; padding: 4px clamp(20px, 3vw, 36px) 34px; width: 100%; max-width: 760px; }
   .ranger__clip video, .phase__clip video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #0c1220; }
   .phase__clip { position: relative; margin: 4px auto 26px; padding: 0 clamp(20px, 3vw, 34px); max-width: 760px; }
@@ -678,8 +681,20 @@
   </div>
 </section>
 
+<!-- ============================== HOW TO PLAY ============================== -->
+<section id="how" class="wc wc--night bleed">
+  <div class="wrap">
+    <div class="head">
+      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
+      <h2>How Each Turn is Structured: <em>Day &amp; Night.</em></h2>
+      <p class="lede">By <strong style="color:var(--gold-hi)">Day</strong>, you explore and harvest. By <strong style="color:var(--gold-hi)">Night</strong>, everyone commits crimes at once, then cases the next job and fences the loot for points.</p>
+    </div>
+    <div id="cc-phases"></div>
+  </div>
+</section>
+
 <!-- ================================ CRIMES ================================ -->
-<section class="wc wc--night bleed">
+<section class="wc wc--sky bleed">
   <div class="wrap">
     <div class="head">
       <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
@@ -692,7 +707,7 @@
 </section>
 
 <!-- ================================ FORAGE ================================ -->
-<section class="wc wc--sky bleed">
+<section class="wc wc--night bleed">
   <div class="wrap">
     <div class="head head--center">
       <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
@@ -712,16 +727,9 @@
   </div>
 </section>
 
-<!-- ============================== HOW TO PLAY ============================== -->
-<section id="how" class="wc wc--night bleed">
+<!-- =============================== BARK RANGER =============================== -->
+<section id="ranger" class="wc wc--teal bleed ranger-sec">
   <div class="wrap">
-    <div class="head">
-      <svg class="fan" aria-hidden="true"><use href="#fan"/></svg>
-      <h2>How Each Turn is Structured: <em>Day &amp; Night.</em></h2>
-      <p class="lede">By <strong style="color:var(--gold-hi)">Day</strong>, you explore and harvest. By <strong style="color:var(--gold-hi)">Night</strong>, everyone commits crimes at once, then cases the next job and fences the loot for points.</p>
-    </div>
-    <div id="cc-phases"></div>
-
     <div class="ranger">
       <div class="ranger__pic"><img src="assets/ranger-figure.png" alt="The Bark Ranger, a park-ranger dog holding up a paw to say stop" loading="lazy" /></div>
       <div class="ranger__txt">
